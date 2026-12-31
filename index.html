@@ -39,7 +39,7 @@ canvas{display:block}
 .gallery-grid figure:first-child img{aspect-ratio:1.5}
 .returnBtn{display:block;margin:22px auto 2px;padding:14px 30px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff4d84,#c9184a);color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(255,77,132,.45)}
 #finalOverlay{background:rgba(10,8,38,.55);pointer-events:auto;flex-direction:column;text-align:center;backdrop-filter:blur(3px)}
-#finalOverlay h1{font-size:52px;line-height:1.1;text-shadow:0 8px 40px rgba(0,0,0,.7);letter-spacing:.02em}
+#finalOverlay h1{font-size:34px;line-height:1.1;text-shadow:0 8px 40px rgba(0,0,0,.7);letter-spacing:.02em}
 #finalOverlay .name{font-family:Georgia,serif;font-style:italic;font-size:44px;color:#ff8fb8;text-shadow:0 0 34px rgba(255,77,132,.95);margin-top:8px}
 #finalOverlay p{margin-top:16px;color:#ffe3ee;font-size:16px;line-height:1.65;text-shadow:0 3px 16px rgba(0,0,0,.8)}
 #finalOverlay .returnBtn{pointer-events:auto;margin-top:30px}
@@ -98,7 +98,6 @@ canvas{display:block}
   <button id="btnHug">Hug</button>
   <button id="btnDance">Dance</button>
   <button id="btnSit">Sit</button>
-  <button id="btnRun">Run</button>
 </div>
 
 <div class="overlay" id="letterOverlay">
@@ -285,18 +284,34 @@ function finishInit(){
  setupControls();
  var btn=document.getElementById('startBtn');
  btn.disabled=false;btn.textContent='Island me chalo ♥';
- var clockCanvas,clockCtx,clockTex,midnightDone=false,lastClockSec=-1;
+ var clockCanvas,clockCtx,clockTex,clockSprite,midnightDone=false,lastClockSec=-1;
 function makeSkyClock(){
  clockCanvas=document.createElement('canvas');clockCanvas.width=640;clockCanvas.height=220;
  clockCtx=clockCanvas.getContext('2d');
  clockTex=new THREE.CanvasTexture(clockCanvas);
  var mat=new THREE.SpriteMaterial({map:clockTex,transparent:true,depthWrite:false,fog:false});
- var spr=new THREE.Sprite(mat);
- spr.scale.set(26,9,1);
- spr.position.set(-30,36,-78);
- scene.add(spr);
+ clockSprite=new THREE.Sprite(mat);
+ clockSprite.scale.set(21,7.4,1);
+ clockSprite.position.set(-26,23.5,-72);
+ scene.add(clockSprite);
 }
 function updateSkyClock(){
+ var _now=new Date();
+ var _h=_now.getHours(),_h12=_h%12;if(_h12===0)_h12=12;
+ function _pad(n){return (n<10?'0':'')+n}
+ var _el=document.getElementById('skyClockTime');
+ if(_el)_el.textContent=_pad(_h12)+':'+_pad(_now.getMinutes())+':'+_pad(_now.getSeconds())+' '+(_h<12?'AM':'PM');
+ if(!midnightDone&&_h===0&&_now.getMinutes()===0){
+  midnightDone=true;
+  try{playCrackers();burstFireworks();
+  for(var _i=1;_i<=8;_i++)setTimeout(burstFireworks,_i*700);
+  setTimeout(playCrackers,4000);
+  var _sky=textSprite('HAPPY NEW YEAR',{size:110,color:'#ffffff',width:28,weight:'800',glow:'rgba(255,217,138,1)',glowBlur:40});
+  _sky.position.set(couple.position.x,36,couple.position.z-60);scene.add(_sky);
+  var _nm=textSprite('My Shivani ♥',{size:120,color:'#ff8fb8',width:18,italic:true,glow:'rgba(255,77,132,1)',glowBlur:44});
+  _nm.position.set(couple.position.x,29,couple.position.z-60);scene.add(_nm);
+  spawnHearts();toast('Happy New Year meri jaan ♥');}catch(e){}
+ }
  if(!clockCtx)return;
  var now=new Date();
  var sec=now.getSeconds();
@@ -343,9 +358,15 @@ function updateSkyClock(){
   toast('Happy New Year meri jaan ♥');
  }
 }
+setInterval(function(){
+ var n=new Date(),h=n.getHours(),h12=h%12;if(h12===0)h12=12;
+ function pd(x){return (x<10?'0':'')+x}
+ var el=document.getElementById('skyClockTime');
+ if(el)el.textContent=pd(h12)+':'+pd(n.getMinutes())+':'+pd(n.getSeconds())+' '+(h<12?'AM':'PM');
+},250);
 function startGame(){
   document.getElementById('loading').classList.add('hide');
-  makeSkyClock();
+  try{makeSkyClock()}catch(e){}
  playBgm();
   toast('Joystick se ghumao, bonfire ke paas gaana bajega ♥');
  }
@@ -982,10 +1003,6 @@ function setupControls(){
   showOverlay('memoryOverlay');
  };
  setupCameraDrag();
- document.getElementById('btnRun').onclick=function(){
-  running=!running;this.classList.toggle('on',running);
-  toast(running?'Run mode on 🏃':'Run mode off');
- };
  document.getElementById('contextBtn').onclick=function(){
   if(currentZone&&currentZone.action)currentZone.action();
  };
@@ -1243,7 +1260,7 @@ function poseCharacters(dt,moving){
    boy.rotation.y=.3;girl.rotation.y=-.3;
    bp.armR.rotation.x=-1.1;gp.armL.rotation.x=-1.1;}
  }else if(moving){
-  walkPhase+=dt*(running?11:7.5);
+  walkPhase+=dt*10.5;
   var s=Math.sin(walkPhase);
   bp.legL.rotation.x=s*.85;bp.legR.rotation.x=-s*.85;
   gp.legL.rotation.x=-s*.85;gp.legR.rotation.x=s*.85;
@@ -1326,7 +1343,7 @@ function animate(){
   if(len>.14){
    moving=true;
    if(state!=='walk')setState('walk',0);
-   var sp=(running?10.5:6.2)*Math.min(len,1);
+   var sp=9.2*Math.min(len,1);
    var sinY=Math.sin(camYaw),cosY=Math.cos(camYaw);
    var vx=(ix*cosY+iy*sinY)/len*sp;
    var vz=(iy*cosY-ix*sinY)/len*sp;
@@ -1391,12 +1408,12 @@ function animate(){
  }
 
  if(state==='dance'&&!window.camDragging)camYaw+=dt*.3;
- updateSkyClock();
+ try{updateSkyClock()}catch(e){}
  poseCharacters(dt,moving);
 
  var camTarget=new THREE.Vector3(couple.position.x,couple.position.y+2.6,couple.position.z);
  var camPos;
- if(mode==='cruise')camPos=new THREE.Vector3(couple.position.x*.82,13,couple.position.z+21);
+ if(mode==='cruise')camPos=new THREE.Vector3(couple.position.x*.7,15,couple.position.z+24);
  else if(mode==='swing'){
   var sd=21;
   camPos=new THREE.Vector3(
