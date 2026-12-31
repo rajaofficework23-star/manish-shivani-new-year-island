@@ -285,9 +285,62 @@ function finishInit(){
  setupControls();
  var btn=document.getElementById('startBtn');
  btn.disabled=false;btn.textContent='Island me chalo ♥';
- function startGame(){
+ var clockCanvas,clockCtx,clockTex,midnightDone=false,lastClockSec=-1;
+function makeSkyClock(){
+ clockCanvas=document.createElement('canvas');clockCanvas.width=640;clockCanvas.height=220;
+ clockCtx=clockCanvas.getContext('2d');
+ clockTex=new THREE.CanvasTexture(clockCanvas);
+ var mat=new THREE.SpriteMaterial({map:clockTex,transparent:true,depthWrite:false,fog:false});
+ var spr=new THREE.Sprite(mat);
+ spr.scale.set(26,9,1);
+ spr.position.set(-30,36,-78);
+ scene.add(spr);
+}
+function updateSkyClock(){
+ if(!clockCtx)return;
+ var now=new Date();
+ var sec=now.getSeconds();
+ if(sec===lastClockSec)return;
+ lastClockSec=sec;
+ var h=now.getHours(),m=now.getMinutes();
+ var h12=h%12;if(h12===0)h12=12;
+ var ampm=h<12?'AM':'PM';
+ function pad(n){return (n<10?'0':'')+n}
+ var txt=pad(h12)+':'+pad(m)+':'+pad(sec)+' '+ampm;
+ clockCtx.clearRect(0,0,640,220);
+ clockCtx.fillStyle='rgba(10,10,40,.45)';
+ clockCtx.beginPath();
+ if(clockCtx.roundRect)clockCtx.roundRect(70,25,500,150,40);else clockCtx.rect(70,25,500,150);
+ clockCtx.fill();
+ clockCtx.strokeStyle='rgba(255,143,184,.9)';clockCtx.lineWidth=4;clockCtx.stroke();
+ clockCtx.textAlign='center';
+ clockCtx.font='800 84px Georgia,serif';
+ clockCtx.shadowColor='rgba(255,217,138,1)';clockCtx.shadowBlur=26;
+ clockCtx.fillStyle='#ffffff';
+ clockCtx.fillText(txt,320,128);
+ clockCtx.shadowBlur=0;
+ clockCtx.font='600 34px Georgia,serif';
+ clockCtx.fillStyle='#ffb3c9';
+ clockCtx.fillText('New Year ka countdown ♥',320,168);
+ clockTex.needsUpdate=true;
+ if(!midnightDone&&h===0&&m===0){
+  midnightDone=true;
+  playCrackers();
+  burstFireworks();
+  for(var i=1;i<=8;i++)setTimeout(burstFireworks,i*700);
+  setTimeout(playCrackers,4000);
+  var sky=textSprite('HAPPY NEW YEAR',{size:110,color:'#ffffff',width:28,weight:'800',glow:'rgba(255,217,138,1)',glowBlur:40});
+  sky.position.set(0,38,-72);scene.add(sky);
+  var skyName=textSprite('My Shivani ♥',{size:120,color:'#ff8fb8',width:18,italic:true,glow:'rgba(255,77,132,1)',glowBlur:44});
+  skyName.position.set(0,31,-72);scene.add(skyName);
+  spawnHearts();
+  toast('Happy New Year meri jaan ♥');
+ }
+}
+function startGame(){
   document.getElementById('loading').classList.add('hide');
-  playBgm();
+  makeSkyClock();
+ playBgm();
   toast('Joystick se ghumao, bonfire ke paas gaana bajega ♥');
  }
  btn.onclick=startGame;
@@ -1332,6 +1385,7 @@ function animate(){
  }
 
  if(state==='dance'&&!window.camDragging)camYaw+=dt*.3;
+ updateSkyClock();
  poseCharacters(dt,moving);
 
  var camTarget=new THREE.Vector3(couple.position.x,couple.position.y+2.6,couple.position.z);
