@@ -88,6 +88,7 @@ canvas{display:block}
 <img id="memoryImg" src="" alt="" style="width:100%;border-radius:16px">
 <p id="memoryCap" style="text-align:center;margin-top:12px"></p>
 </div></div>
+<div id="explorePill" style="position:fixed;top:calc(14px + env(safe-area-inset-top));left:14px;z-index:11;padding:10px 18px;border-radius:999px;background:rgba(20,16,52,.72);color:#fff;font-size:15px;font-weight:600;border:1px solid rgba(255,255,255,.25)">Explore the Island <span style="color:#ff8fb8">+</span></div>
 <button id="musicPill"><img src="assets/cover.jpg" alt=""><span>Humsafar</span><span class="eqbars"><span></span><span></span><span></span></span></button>
 <div id="toast"></div>
 <button id="contextBtn"></button>
@@ -648,10 +649,11 @@ function buildLetterSpot(){
 
 function buildDanceFloor(){
  var g=new THREE.Group();
- var cols=[0x7b2ff7,0xffd60a,0x00c2ff,0xff4d84,0x2ec4b6,0xff8500];
- for(var i=0;i<6;i++)for(var j=0;j<6;j++){
-  g.add(box(1.72,.22,1.72,new THREE.MeshLambertMaterial({color:cols[(i+j)%6]}),
-   -4.3+i*1.72,.24,-4.3+j*1.72));
+ var cols=[0x7b2ff7,0x4361ee,0x00c2ff,0x2ec4b6,0x8ac926,0xffd60a,0xff8500,0xff4d84];
+ var base=mesh(new THREE.CylinderGeometry(8.6,8.6,.3,36),new THREE.MeshLambertMaterial({color:0x2a1b52}),0,.12,0);
+ g.add(base);
+ for(var i=0;i<8;i++){
+  g.add(box(1.35,.24,10.6,new THREE.MeshBasicMaterial({color:cols[i]}),-4.72+i*1.35,.3,0));
  }
  g.add(box(11.5,6.8,.5,new THREE.MeshLambertMaterial({color:0x1d2450}),0,3.4,-5.6));
  var arch=mesh(new THREE.TorusGeometry(6.4,.22,10,40,Math.PI),new THREE.MeshBasicMaterial({color:0xff8fb8}),0,.4,-5.2);
@@ -665,7 +667,7 @@ function buildDanceFloor(){
  sign.position.set(0,6.6,-5.1);g.add(sign);
  g.position.set(-20,0,11);g.rotation.y=.62;scene.add(g);
  zones.push({id:'dance',x:-18,z:10,r:7,small:'Dance With Me',big:'Aaj raat, sirf hum',
-  btn:'Dance together 💃',action:function(){setState('dance',5);burstFireworks();markVisited('dance')}});
+  btn:'Dance together',action:function(){setState('dance',9);toast('The dance floor is all yours tonight.');burstFireworks();markVisited('dance')}});
 }
 
 function buildFerris(){
@@ -685,24 +687,28 @@ function buildFerris(){
   g.add(box(1.5,.7,1.5,steelDark,x*1.42,.35,z));
  })});
  ferrisWheel=new THREE.Group();ferrisWheel.position.set(0,12.4,0);
- var rim=mesh(new THREE.TorusGeometry(9.6,.3,10,52),new THREE.MeshLambertMaterial({color:0xd9dee8}));
+ var rim=mesh(new THREE.TorusGeometry(9.6,.17,10,64),new THREE.MeshBasicMaterial({color:0x7df3ff}));
  ferrisWheel.add(rim);
- var rim2=mesh(new THREE.TorusGeometry(7.6,.16,8,44),new THREE.MeshLambertMaterial({color:0xaab6cc}));
+ var rim2=mesh(new THREE.TorusGeometry(9.6,.12,8,64),new THREE.MeshBasicMaterial({color:0xff8fb8}));rim2.position.z=.55;
  ferrisWheel.add(rim2);
+ var rim3=mesh(new THREE.TorusGeometry(9.6,.12,8,64),new THREE.MeshBasicMaterial({color:0xff8fb8}));
+ rim3.position.z=-.55;ferrisWheel.add(rim3);
+ var rimIn=mesh(new THREE.TorusGeometry(5.2,.09,8,48),new THREE.MeshBasicMaterial({color:0xbfefff}));
+ ferrisWheel.add(rimIn);
  for(var i=0;i<6;i++){
   var a=i/6*Math.PI*2;
-  var spoke=cyl(.13,.13,19.2,steel,0,0,0);
+  var spoke=cyl(.06,.06,19.2,new THREE.MeshBasicMaterial({color:0xdff6ff}),0,0,0);
   spoke.rotation.z=a+Math.PI/2;ferrisWheel.add(spoke);
   var gond=new THREE.Group();
-  var cabinCol=i%2?0x8e5aa8:0xc9184a;
+  var cabinCol=i%2?0x7b4bce:0x9b5de5;
   var cabinMat=new THREE.MeshLambertMaterial({color:cabinCol});
   // hanger arms
   [-1.7,1.7].forEach(function(x){
    var arm=cyl(.09,.09,2.2,steelDark,x,-.6,0);arm.rotation.z=x>0?.5:-.5;gond.add(arm);
   });
   // roof
-  var canopy=mesh(new THREE.ConeGeometry(3.1,1.5,4),cabinMat,0,.55,0);
-  canopy.rotation.y=Math.PI/4;canopy.scale.z=.78;gond.add(canopy);
+  gond.add(box(4.9,.3,3.5,cabinMat,0,.35,0));
+  gond.add(box(4.9,.16,3.5,new THREE.MeshBasicMaterial({color:0xff8fb8}),0,.55,0));
   // open cabin: floor, back, sides, front rail, bench seat
   gond.add(box(4.4,.32,3,cabinMat,0,-2.9,0));
   gond.add(box(4.4,2.5,.28,cabinMat,0,-1.55,-1.38));
@@ -1013,11 +1019,16 @@ function startSwing(){
  setTimeout(burstFireworks,1500);
 }
 function endSwing(){
+ if(mode!=='swing')return;
+ mode='comingDown';
+ showContext('Coming down...',function(){});
+ setTimeout(function(){
  mode='walk';
  couple.scale.set(1,1,1);
  couple.position.set(0,0,-19);couple.rotation.y=Math.PI;
  setHeader('Welcome to our island','Manish ♥ Shivani');
  hideContext();
+ },1800);
 }
 function showContext(label,fn){
  var b=document.getElementById('contextBtn');
@@ -1289,6 +1300,7 @@ function animate(){
   if(cruiseT>=1)endCruise();
  }else if(mode==='swing'){
   swingAngle+=dt*.14;
+  if(dragId===null)camYaw+=dt*.22;
   if(Math.random()<dt*.55)burstFireworks();
   var cabinPos=new THREE.Vector3();
   gondolas[0].getWorldPosition(cabinPos);
@@ -1297,6 +1309,7 @@ function animate(){
   couple.rotation.y=0;
  }
 
+ if(state==='dance'&&dragId===null)camYaw+=dt*.3;
  poseCharacters(dt,moving);
 
  var camTarget=new THREE.Vector3(couple.position.x,couple.position.y+2.6,couple.position.z);
