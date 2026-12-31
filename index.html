@@ -17,8 +17,8 @@ canvas{display:block}
 #toast.show{opacity:1;transform:translateX(-50%)}
 #contextBtn{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:11;display:none;padding:15px 32px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff4d84,#c9184a);color:#fff;font-size:16.5px;font-weight:800;box-shadow:0 12px 34px rgba(255,77,132,.55);cursor:pointer;animation:pulse 1.8s ease-in-out infinite;white-space:nowrap}
 @keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
-#joy{position:fixed;left:22px;bottom:calc(26px + env(safe-area-inset-bottom));z-index:10;width:128px;height:128px;border-radius:50%;border:2.5px solid rgba(255,255,255,.55);background:rgba(16,20,52,.34);backdrop-filter:blur(4px);touch-action:none}
-#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 8px 22px rgba(0,0,0,.45)}
+#joy{position:fixed;left:20px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:10;width:168px;height:168px;border-radius:50%;border:2.5px solid rgba(255,255,255,.55);background:rgba(16,20,52,.34);backdrop-filter:blur(4px);touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 8px 22px rgba(0,0,0,.45)}
 #actions{position:fixed;right:18px;bottom:calc(26px + env(safe-area-inset-bottom));z-index:10;display:grid;grid-template-columns:1fr 1fr;gap:9px}
 #actions button{padding:13px 17px;border:1px solid rgba(255,255,255,.24);border-radius:16px;background:rgba(16,20,52,.82);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
 #actions button.on{background:linear-gradient(135deg,#ff4d84,#c9184a);border-color:transparent}
@@ -43,6 +43,27 @@ canvas{display:block}
 #finalOverlay .name{font-family:Georgia,serif;font-style:italic;font-size:44px;color:#ff8fb8;text-shadow:0 0 34px rgba(255,77,132,.95);margin-top:8px}
 #finalOverlay p{margin-top:16px;color:#ffe3ee;font-size:16px;line-height:1.65;text-shadow:0 3px 16px rgba(0,0,0,.8)}
 #finalOverlay .returnBtn{pointer-events:auto;margin-top:30px}
+#musicPill{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;z-index:10;display:none;align-items:center;gap:9px;padding:8px 16px 8px 8px;border:1px solid rgba(255,143,184,.45);border-radius:999px;background:rgba(16,20,52,.78);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px)}
+#musicPill.show{display:flex}
+#musicPill img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+#musicPill .eqbars{display:flex;align-items:flex-end;gap:2.5px;height:16px}
+#musicPill .eqbars span{width:3.5px;height:5px;border-radius:2px;background:#ff8fb8}
+#musicPill.playing .eqbars span{animation:eqb .6s ease-in-out infinite alternate}
+#musicPill .eqbars span:nth-child(2){animation-delay:.15s}
+#musicPill .eqbars span:nth-child(3){animation-delay:.3s}
+@keyframes eqb{from{height:4px}to{height:16px}}
+.startRow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#landscapeBtn{margin-top:8px;padding:16px 30px;border:2px solid rgba(255,217,138,.85);border-radius:999px;background:rgba(255,255,255,.08);color:#ffd98a;font-size:16.5px;font-weight:800;cursor:pointer}
+@media (orientation:landscape){
+ #joy{width:138px;height:138px;left:16px;bottom:16px}
+ #knob{width:60px;height:60px;margin:-30px}
+ #actions{bottom:16px;right:14px}
+ #actions button{padding:11px 15px}
+ #contextBtn{bottom:118px}
+ #toast{bottom:172px}
+ #header{padding:6px 18px 8px}
+ #header .big{font-size:16px}
+}
 #loading{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(180deg,#141b3d,#33104d 60%,#571845);text-align:center;padding:24px;transition:opacity .6s}
 #loading.hide{opacity:0;pointer-events:none}
 #loading .arch{padding:10px 26px;border:2px solid rgba(255,217,138,.9);border-bottom:0;border-radius:999px 999px 0 0;color:#ffd98a;letter-spacing:.3em;font-size:11px;text-transform:uppercase}
@@ -58,6 +79,7 @@ canvas{display:block}
 <div id="game"></div>
 
 <div id="header"><div class="small" id="headSmall">Welcome to our island</div><div class="big" id="headBig">Manish ♥ Shivani</div></div>
+<button id="musicPill"><img src="assets/cover.jpg" alt=""><span>Humsafar</span><span class="eqbars"><span></span><span></span><span></span></span></button>
 <div id="toast"></div>
 <button id="contextBtn"></button>
 
@@ -108,7 +130,7 @@ canvas{display:block}
   <span class="arch">Welcome to our island</span>
   <h1>Manish <span>♥</span> Shivani</h1>
   <p>Shivani, aaj raat ye 3D island sirf tumhare liye sajaya hai.<br>Joystick se hum dono ko ghumao, har jagah kuch chhupa hai.</p>
-  <button id="startBtn" disabled>Island ban raha hai...</button>
+  <div class="startRow"><button id="startBtn" disabled>Island ban raha hai...</button><button id="landscapeBtn">Landscape me khelo 📱↻</button></div>
 </div>
 
 <audio id="song" src="assets/humsafar.mp3" loop preload="none"></audio>
@@ -122,18 +144,20 @@ var joyVec={x:0,y:0},keys={},running=false,state='walk',stateTime=0;
 var heading=Math.PI,speedNow=0,walkPhase=0;
 var zones=[],currentZone=null,visited={};
 var ferrisWheel,gondolas=[],boat,flames=[],fireworks=[],hearts=[];
-var mode='walk'; // walk | cruise | swing
+var mode='walk'; // walk | cruise | swing | seated
+var camYaw=0,camPitch=.72,camDist=24;
+var preSit=null;
 var cruiseT=0,swingAngle=0;
 var song=document.getElementById('song'),songPlaying=false;
 
 var MAT={
- sand:new THREE.MeshLambertMaterial({color:0xe8b4a6}),
- grass:new THREE.MeshLambertMaterial({color:0x2e7d52}),
+ sand:new THREE.MeshLambertMaterial({color:0xd9a08e}),
+ grass:new THREE.MeshLambertMaterial({color:0x1f6b45}),
  path:new THREE.MeshLambertMaterial({color:0xffd9e8}),
- water:new THREE.MeshLambertMaterial({color:0x1287a0}),
+ water:new THREE.MeshLambertMaterial({color:0x0b5e78}),
  trunk:new THREE.MeshLambertMaterial({color:0x8a5a3b}),
- leaf:new THREE.MeshLambertMaterial({color:0x1f9e8a}),
- bush:new THREE.MeshLambertMaterial({color:0x2e8b6e}),
+ leaf:new THREE.MeshLambertMaterial({color:0x177a68}),
+ bush:new THREE.MeshLambertMaterial({color:0x1f6b52}),
  wood:new THREE.MeshLambertMaterial({color:0x9c6644}),
  darkWood:new THREE.MeshLambertMaterial({color:0x6f4518}),
  white:new THREE.MeshLambertMaterial({color:0xffffff}),
@@ -168,8 +192,8 @@ function photoTexture(src){var t=new THREE.TextureLoader().load(src);t.encoding=
 
 function init(){
  scene=new THREE.Scene();
- scene.background=new THREE.Color(0x101736);
- scene.fog=new THREE.Fog(0x101736,50,125);
+ scene.background=new THREE.Color(0x0a1030);
+ scene.fog=new THREE.Fog(0x0a1030,46,118);
  camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,300);
  renderer=new THREE.WebGLRenderer({antialias:true});
  renderer.setSize(innerWidth,innerHeight);
@@ -178,8 +202,8 @@ function init(){
  document.getElementById('game').appendChild(renderer.domElement);
  clock=new THREE.Clock();
 
- scene.add(new THREE.HemisphereLight(0x8fa8e8,0x3a2148,.58));
- var moonLight=new THREE.DirectionalLight(0xffe9c4,.42);
+ scene.add(new THREE.HemisphereLight(0x7286c8,0x2c1a3e,.4));
+ var moonLight=new THREE.DirectionalLight(0xcdd8ff,.3);
  moonLight.position.set(18,34,12);scene.add(moonLight);
  var warm=new THREE.PointLight(0xffb36b,.9,42);warm.position.set(0,7,4);scene.add(warm);
 
@@ -199,15 +223,37 @@ function init(){
  setupControls();
  var btn=document.getElementById('startBtn');
  btn.disabled=false;btn.textContent='Island me chalo ♥';
- btn.onclick=function(){
+ function startGame(){
   document.getElementById('loading').classList.add('hide');
+  document.getElementById('musicPill').classList.add('show');
   playSong();
-  toast('Joystick se hum dono ko ghumao ♥');
+  toast('Joystick se ghumao, screen ghuma ke chaaron taraf dekho ♥');
+ }
+ btn.onclick=startGame;
+ document.getElementById('landscapeBtn').onclick=function(){
+  var el=document.documentElement;
+  var p=el.requestFullscreen?el.requestFullscreen():Promise.resolve();
+  Promise.resolve(p).then(function(){
+   if(screen.orientation&&screen.orientation.lock)
+    return screen.orientation.lock('landscape');
+  }).catch(function(){toast('Phone ko tedha kar lo, landscape ho jayega');});
+  startGame();
  };
+ ['assets/photo1.jpg','assets/photo2.jpg','assets/photo3.jpg','assets/photo4.jpg','assets/photo5.jpg','assets/main.jpg','assets/manish.jpg','assets/shivani.jpg','assets/cover.jpg'].forEach(function(src){
+  var im=new Image();im.src=src;
+ });
+ document.querySelectorAll('.gallery-grid img').forEach(function(im){
+  im.onerror=function(){im.onerror=null;im.src=im.getAttribute('src')+'?r='+Date.now()};
+ });
  animate();
 }
 
 function buildSky(){
+ var domeGeo=new THREE.SphereGeometry(135,24,16);
+ var domeMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,
+  vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader:'varying vec3 vP;void main(){float h=normalize(vP).y;vec3 top=vec3(0.03,0.05,0.20);vec3 mid=vec3(0.13,0.10,0.36);vec3 low=vec3(0.35,0.14,0.38);vec3 c=h>0.25?mix(mid,top,smoothstep(0.25,0.85,h)):mix(low,mid,smoothstep(-0.08,0.25,h));gl_FragColor=vec4(c,1.0);}'});
+ scene.add(new THREE.Mesh(domeGeo,domeMat));
  var starGeo=new THREE.BufferGeometry(),pos=[];
  for(var i=0;i<700;i++){
   var a=Math.random()*Math.PI*2,e=Math.random()*Math.PI*.48+.08,r=120;
@@ -268,7 +314,24 @@ function bush(x,z,s){
  g.position.set(x,0,z);g.scale.setScalar(s||1);scene.add(g);
 }
 
+function groundTexture(base,dots){
+ var c=document.createElement('canvas');c.width=c.height=256;
+ var g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,256,256);
+ for(var i=0;i<2600;i++){
+  g.fillStyle=dots[i%dots.length];
+  g.globalAlpha=.16+Math.random()*.3;
+  g.fillRect(Math.random()*256,Math.random()*256,2.4,2.4);
+ }
+ g.globalAlpha=1;
+ var t=new THREE.CanvasTexture(c);
+ t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(14,14);
+ return t;
+}
 function buildIsland(){
+ MAT.grass.map=groundTexture('#1f6b45',['#2e8b57','#175c3a','#3fae6a','#123f2a']);
+ MAT.sand.map=groundTexture('#d9a08e',['#eec3ae','#c98d76','#f4d7c4']);
+ MAT.water.map=groundTexture('#0b5e78',['#1287a0','#0a4a63','#1fb6c9']);
+ MAT.water.map.repeat.set(30,30);
  var water=mesh(new THREE.CircleGeometry(120,48),MAT.water,0,-.32,0);
  water.rotation.x=-Math.PI/2;scene.add(water);
  var sand=cyl(35,37,1.1,MAT.sand,0,-.55,0);scene.add(sand);
@@ -289,6 +352,18 @@ function buildIsland(){
  // dock pier to cruise
  for(var i=0;i<9;i++)scene.add(box(4.6,.34,1.55,MAT.wood,0,.12,34.5+i*1.62));
  lantern(-2.9,37);lantern(2.9,37);lantern(-2.9,43);lantern(2.9,43);
+ var rockMat=new THREE.MeshLambertMaterial({color:0x8d99ae});
+ [[-30,10],[30,8],[-28,-12],[28,-14],[12,27],[-12,27],[20,-21],[-20,-21]].forEach(function(p){
+  var r=mesh(new THREE.DodecahedronGeometry(1+Math.random()*.9),rockMat,p[0],.45,p[1]);
+  r.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);scene.add(r);
+ });
+ var flowerCols=[0xff8fb8,0xffd98a,0xffffff,0xc77dff,0xff4d84];
+ for(var fi=0;fi<90;fi++){
+  var fa=Math.random()*Math.PI*2,fr=6+Math.random()*22;
+  var fx=Math.cos(fa)*fr,fz=Math.sin(fa)*fr;
+  scene.add(cyl(.03,.03,.42,MAT.grass,fx,.32,fz));
+  scene.add(sph(.14,new THREE.MeshBasicMaterial({color:flowerCols[fi%5]}),fx,.58,fz));
+ }
 }
 
 function buildEntrance(){
@@ -384,7 +459,7 @@ function buildBonfire(){
  lanternAt(g,-5.6,3.6);lanternAt(g,5.6,3.6);
  g.position.set(17,0,-10);g.rotation.y=-.42;scene.add(g);
  zones.push({id:'bonfire',x:15.5,z:-6.5,r:7,small:'Bonfire',big:'Warm hands, warm hearts',
-  btn:'Play Our Song 🎵',action:function(){playSong();toast('♪ Playing Our Song – Bonfire TV');setState('sit',3.2);markVisited('bonfire')}});
+  btn:'Play Our Song 🎵',action:function(){playSong();toast('♪ Playing Our Song – Bonfire TV');markVisited('bonfire')}});
 }
 function lanternAt(parent,x,z){
  var g=new THREE.Group();
@@ -464,8 +539,8 @@ function buildFerris(){
  }
  g.add(ferrisWheel);
  g.position.set(0,0,-27);scene.add(g);
- zones.push({id:'ferris',x:0,z:-20,r:6.8,small:'Sky Swing',big:'Upar se poora island',
-  btn:'Swing par baitho 🎡',action:function(){startSwing();markVisited('ferris')}});
+ zones.push({id:'ferris',x:0,z:-19,r:8.5,small:'Sky Swing',big:'Upar se poora island',
+  btn:'Ride the Swing 🎡',action:function(){startSwing();markVisited('ferris')}});
 }
 
 function buildHugSpot(){
@@ -595,7 +670,7 @@ function setupControls(){
  function handle(e){
   var r=joy.getBoundingClientRect();
   var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
-  var len=Math.hypot(dx,dy),max=42;
+  var len=Math.hypot(dx,dy),max=56;
   if(len>max){dx=dx/len*max;dy=dy/len*max}
   setKnob(dx,dy);
   joyVec.x=dx/max;joyVec.y=dy/max;
@@ -609,7 +684,16 @@ function setupControls(){
  addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false});
  document.getElementById('btnHug').onclick=function(){setState('hug',3.4);spawnHearts()};
  document.getElementById('btnDance').onclick=function(){setState('dance',5);burstFireworks()};
- document.getElementById('btnSit').onclick=function(){setState('sit',3.4);toast('Warm hands, warm hearts ♥')};
+ document.getElementById('btnSit').onclick=function(){
+  if(mode==='seated'){standUp();return}
+  if(!nearBonfire()){toast('Baithne ki jagah bonfire ke paas hai 🔥');return}
+  sitAtBonfire();
+ };
+ document.getElementById('musicPill').onclick=function(){
+  if(song.paused){playSong();toast('♪ Humsafar chal raha hai')}
+  else{song.pause();songPlaying=false;this.classList.remove('playing');toast('Gaana ruk gaya')}
+ };
+ setupCameraDrag();
  document.getElementById('btnRun').onclick=function(){
   running=!running;this.classList.toggle('on',running);
   toast(running?'Run mode on 🏃':'Run mode off');
@@ -637,6 +721,8 @@ function setHeader(small,big){
 function playSong(){
  var p=song.play();if(p&&p.catch)p.catch(function(){});
  songPlaying=true;
+ var pill=document.getElementById('musicPill');
+ if(pill)pill.classList.add('playing');
 }
 function showOverlay(id){document.getElementById(id).classList.add('show')}
 function closeOverlay(id){document.getElementById(id).classList.remove('show')}
@@ -701,6 +787,47 @@ function hideContext(){
  currentZone=null;
 }
 
+function nearBonfire(){
+ return Math.hypot(couple.position.x-15.5,couple.position.z+6.5)<8.5;
+}
+function sitAtBonfire(){
+ preSit={x:couple.position.x,z:couple.position.z,heading:heading};
+ mode='seated';
+ // beanbag seats in front of bonfire, facing the TV
+ couple.position.set(15.9,0,-7.6);
+ heading=couple.rotation.y=-.42+Math.PI;
+ setState('sit',9999);
+ document.getElementById('btnSit').textContent='Stand Up';
+ document.getElementById('btnSit').classList.add('on');
+ setHeader('Bonfire','Warm hands, warm hearts');
+ toast('Bonfire ke paas baith gaye ♥');
+ playSong();markVisited('bonfire');
+}
+function standUp(){
+ mode='walk';
+ if(preSit){couple.position.set(preSit.x,0,preSit.z);heading=preSit.heading;couple.rotation.y=heading}
+ setState('walk',0);
+ document.getElementById('btnSit').textContent='Sit';
+ document.getElementById('btnSit').classList.remove('on');
+ toast('Khade ho gaye, ab ghumo ♥');
+}
+function setupCameraDrag(){
+ var el=renderer.domElement,dragId=null,lx=0,ly=0;
+ el.style.touchAction='none';
+ el.addEventListener('pointerdown',function(e){dragId=e.pointerId;lx=e.clientX;ly=e.clientY});
+ el.addEventListener('pointermove',function(e){
+  if(e.pointerId!==dragId)return;
+  camYaw-=(e.clientX-lx)*.0075;
+  camPitch=Math.max(.28,Math.min(1.25,camPitch+(e.clientY-ly)*.005));
+  lx=e.clientX;ly=e.clientY;
+ });
+ function end(e){if(e.pointerId===dragId)dragId=null}
+ el.addEventListener('pointerup',end);
+ el.addEventListener('pointercancel',end);
+ el.addEventListener('wheel',function(e){
+  camDist=Math.max(14,Math.min(38,camDist+e.deltaY*.02));
+ },{passive:true});
+}
 function spawnHearts(){
  for(var i=0;i<18;i++){
   var h=textSprite('♥',{size:110,color:i%2?'#ff8fb8':'#ffb3c9',width:.85,glowBlur:20});
@@ -752,7 +879,7 @@ function poseCharacters(dt,moving){
   gp.armL.rotation.x=-2.4-Math.cos(t*5.2)*.5;gp.armR.rotation.x=-2.4+Math.cos(t*5.2)*.5;
   bp.legL.rotation.x=Math.sin(t*5.2)*.6;bp.legR.rotation.x=-Math.sin(t*5.2)*.6;
   gp.legL.rotation.x=-Math.sin(t*5.2)*.6;gp.legR.rotation.x=Math.sin(t*5.2)*.6;
- }else if(state==='sit'||mode==='swing'||mode==='cruise'){
+ }else if(state==='sit'||mode==='seated'||mode==='swing'||mode==='cruise'){
   boy.position.y=girl.position.y=-.78;
   bp.legL.rotation.x=bp.legR.rotation.x=-1.45;
   gp.legL.rotation.x=gp.legR.rotation.x=-1.45;
@@ -807,6 +934,7 @@ function animate(){
  var dt=Math.min(clock.getDelta(),.05);
  var t=clock.elapsedTime;
 
+ if(MAT.water.map){MAT.water.map.offset.x=t*.008;MAT.water.map.offset.y=t*.005}
  flames.forEach(function(f,i){
   f.scale.y=1+Math.sin(t*11+i*2.1)*.22;
   f.rotation.y=t*(2+i);
@@ -846,7 +974,9 @@ function animate(){
    moving=true;
    if(state!=='walk')setState('walk',0);
    var sp=(running?10.5:6.2)*Math.min(len,1);
-   var vx=ix/len*sp,vz=iy/len*sp;
+   var sinY=Math.sin(camYaw),cosY=Math.cos(camYaw);
+   var vx=(ix*cosY+iy*sinY)/len*sp;
+   var vz=(iy*cosY-ix*sinY)/len*sp;
    couple.position.x+=vx*dt;couple.position.z+=vz*dt;
    var dist=Math.hypot(couple.position.x,couple.position.z);
    var maxR=couple.position.z>20&&Math.abs(couple.position.x)<3.4?33:31.5;
@@ -883,11 +1013,20 @@ function animate(){
  var camTarget=new THREE.Vector3(couple.position.x,couple.position.y+2.6,couple.position.z);
  var camPos;
  if(mode==='cruise')camPos=new THREE.Vector3(couple.position.x*.82,13,couple.position.z+21);
- else if(mode==='swing')camPos=new THREE.Vector3(0,13.5,-2);
+ else if(mode==='swing')camPos=new THREE.Vector3(0,14.5,4);
  else if(mode==='final')camPos=new THREE.Vector3(couple.position.x,9,couple.position.z+24);
- else camPos=new THREE.Vector3(couple.position.x,15.5,couple.position.z+17.5);
- camera.position.lerp(camPos,Math.min(dt*3.2,1));
+ else{
+  var cd=mode==='seated'?17:camDist;
+  camPos=new THREE.Vector3(
+   couple.position.x+Math.sin(camYaw)*Math.cos(camPitch)*cd,
+   couple.position.y+Math.sin(camPitch)*cd,
+   couple.position.z+Math.cos(camYaw)*Math.cos(camPitch)*cd);
+ }
+ camera.position.lerp(camPos,Math.min(dt*4.2,1));
  camera.lookAt(camTarget);
+ // Sit button only near bonfire (or while seated for Stand Up)
+ var sitBtn=document.getElementById('btnSit');
+ sitBtn.style.display=(mode==='seated'||nearBonfire())?'':'none';
  renderer.render(scene,camera);
 }
 
