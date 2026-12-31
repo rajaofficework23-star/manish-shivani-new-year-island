@@ -15,7 +15,7 @@ canvas{display:block}
 #header .big{font-family:Georgia,serif;font-size:19px;margin-top:2px;white-space:nowrap}
 #toast{position:fixed;left:50%;bottom:196px;transform:translateX(-50%) translateY(14px);z-index:11;background:rgba(10,10,26,.86);border:1px solid rgba(255,255,255,.22);padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transition:.35s;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 #toast.show{opacity:1;transform:translateX(-50%)}
-#contextBtn{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:11;display:none;padding:15px 32px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff4d84,#c9184a);color:#fff;font-size:16.5px;font-weight:800;box-shadow:0 12px 34px rgba(255,77,132,.55);cursor:pointer;animation:pulse 1.8s ease-in-out infinite;white-space:nowrap}
+#contextBtn{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:11;display:none;padding:11px 24px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff4d84,#c9184a);color:#fff;font-size:15px;font-weight:800;box-shadow:0 8px 24px rgba(255,77,132,.5);cursor:pointer;white-space:nowrap}
 @keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
 #joy{position:fixed;left:20px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:10;width:168px;height:168px;border-radius:50%;border:2.5px solid rgba(255,255,255,.55);background:rgba(16,20,52,.34);backdrop-filter:blur(4px);touch-action:none}
 #knob{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 8px 22px rgba(0,0,0,.45)}
@@ -59,8 +59,8 @@ canvas{display:block}
  #knob{width:60px;height:60px;margin:-30px}
  #actions{bottom:16px;right:14px}
  #actions button{padding:11px 15px}
- #contextBtn{bottom:118px}
- #toast{bottom:172px}
+ #contextBtn{bottom:14px}
+ #toast{bottom:70px}
  #header{padding:6px 18px 8px}
  #header .big{font-size:16px}
 }
@@ -266,9 +266,7 @@ function finishInit(){
  btn.disabled=false;btn.textContent='Island me chalo ♥';
  function startGame(){
   document.getElementById('loading').classList.add('hide');
-  document.getElementById('musicPill').classList.add('show');
-  playSong();
-  toast('Joystick se ghumao, screen ghuma ke chaaron taraf dekho ♥');
+  toast('Joystick se ghumao, bonfire ke paas gaana bajega ♥');
  }
  btn.onclick=startGame;
  var lb=document.getElementById('landscapeBtn');if(lb)lb.onclick=function(){
@@ -452,8 +450,8 @@ function buildGallery(){
  sign.add(box(5.6,1.7,.28,new THREE.MeshLambertMaterial({color:0x2a2140}),0,3.6,0));
  sign.add(box(5.85,.2,.34,new THREE.MeshBasicMaterial({color:0xff4d9d}),0,4.55,0));
  sign.add(box(5.85,.2,.34,new THREE.MeshBasicMaterial({color:0x37e6ff}),0,2.65,0));
- var signText=textSprite('Photo Gallery','#ffffff',72);
- signText.position.set(-.4,3.6,.35);signText.scale.set(6.4,1.6,1);sign.add(signText);
+ var signText=textSprite('Photo Gallery',{size:88,color:'#ffffff',width:5.6});
+ signText.position.set(-.7,3.6,.4);sign.add(signText);
  // glowing 3D arrow on the board, pointing right toward the house
  var arrowMat=new THREE.MeshBasicMaterial({color:0xffd98a});
  var shaft=box(1.5,.42,.3,arrowMat,1.95,3.6,.32);sign.add(shaft);
@@ -524,8 +522,8 @@ function buildGalleryInterior(){
   bar.position.z+=Math.cos(sp.ry)*.2;
   g.add(bar);
  });
- var neon=textSprite('Our Gallery ♥','#ff8fb8',64);
- neon.position.set(cx,6.65,cz-8.2);neon.scale.set(8,2,1);g.add(neon);
+ var neon=textSprite('Our Gallery ♥',{size:92,color:'#ff8fb8',width:8});
+ neon.position.set(cx,6.65,cz-8.2);g.add(neon);
  // sofa + plants inside
  g.add(box(6,1.1,2,new THREE.MeshLambertMaterial({color:0x7b4b94}),cx,.75,cz+5.6));
  g.add(box(6,1.7,.7,new THREE.MeshLambertMaterial({color:0x8e5aa8}),cx,1.5,cz+6.5));
@@ -592,7 +590,7 @@ function buildBonfire(){
  lanternAt(g,-5.6,3.6);lanternAt(g,5.6,3.6);
  g.position.set(17,0,-10);g.rotation.y=-.42;scene.add(g);
  zones.push({id:'bonfire',x:15.5,z:-6.5,r:7,small:'Bonfire',big:'Warm hands, warm hearts',
-  btn:'Play Our Song 🎵',action:function(){playSong();toast('♪ Playing Our Song – Bonfire TV');markVisited('bonfire')}});
+  btn:'Sit karo 🔥',action:function(){sitAtBonfire()}});
 }
 function lanternAt(parent,x,z){
  var g=new THREE.Group();
@@ -642,8 +640,20 @@ function buildDanceFloor(){
 
 function buildFerris(){
  var g=new THREE.Group();
- var legL=cyl(.24,.3,13,MAT.purple,-4.4,6.2,0);legL.rotation.z=.36;g.add(legL);
- var legR=cyl(.24,.3,13,MAT.purple,4.4,6.2,0);legR.rotation.z=-.36;g.add(legR);
+ var steel=new THREE.MeshLambertMaterial({color:0x5b6b8c});
+ var steelDark=new THREE.MeshLambertMaterial({color:0x3d4a66});
+ [-1.6,1.6].forEach(function(z){
+  var l1=cyl(.3,.38,14.6,steel,-4.9,6.4,z);l1.rotation.z=.38;g.add(l1);
+  var l2=cyl(.3,.38,14.6,steel,4.9,6.4,z);l2.rotation.z=-.38;g.add(l2);
+  var cross=cyl(.16,.16,7.4,steelDark,0,5.2,z);cross.rotation.z=Math.PI/2;g.add(cross);
+  var cross2=cyl(.16,.16,4.6,steelDark,0,9.4,z);cross2.rotation.z=Math.PI/2;g.add(cross2);
+ });
+ var axle=cyl(.45,.45,4.6,steelDark,0,12.4,0);axle.rotation.x=Math.PI/2;g.add(axle);
+ g.add(box(11,.5,7,new THREE.MeshLambertMaterial({color:0x6b4a35}),0,.25,0));
+ g.add(box(12,.28,8,new THREE.MeshLambertMaterial({color:0x8a6547}),0,.06,0));
+ [-4.9,4.9].forEach(function(x){[-1.6,1.6].forEach(function(z){
+  g.add(box(1.5,.7,1.5,steelDark,x*1.42,.35,z));
+ })});
  ferrisWheel=new THREE.Group();ferrisWheel.position.set(0,12.4,0);
  var rim=mesh(new THREE.TorusGeometry(9.6,.3,10,52),new THREE.MeshBasicMaterial({color:0xff8fb8}));
  ferrisWheel.add(rim);
@@ -654,10 +664,14 @@ function buildFerris(){
   var spoke=cyl(.11,.11,19.2,new THREE.MeshBasicMaterial({color:0x53d8e8}),0,0,0);
   spoke.rotation.z=a+Math.PI/2;ferrisWheel.add(spoke);
   var gond=new THREE.Group();
-  var canopy=mesh(new THREE.ConeGeometry(1.75,1.05,8),MAT.purple,0,1.15,0);gond.add(canopy);
-  gond.add(box(2.5,1.5,1.7,MAT.cream,0,-.15,0));
+  var hanger=cyl(.09,.09,1.1,steelDark,0,.95,0);gond.add(hanger);
+  var canopy=mesh(new THREE.ConeGeometry(1.85,1.1,8),i%2?MAT.purple:MAT.rose,0,.72,0);gond.add(canopy);
+  gond.add(box(2.6,1.65,1.9,i%2?MAT.cream:new THREE.MeshLambertMaterial({color:0xffd9e8}),0,-.55,0));
+  gond.add(box(2.3,.85,.14,new THREE.MeshBasicMaterial({color:0xffe9a8}),0,-.35,.98));
+  gond.add(box(2.3,.85,.14,new THREE.MeshBasicMaterial({color:0xffe9a8}),0,-.35,-.98));
+  gond.add(box(2.75,.22,2.05,MAT.darkWood,0,-1.45,0));
   var h=textSprite('♥',{size:120,color:'#ff4d84',width:1.15,glowBlur:22});
-  h.position.set(0,-.1,1);gond.add(h);
+  h.position.set(0,-1.05,1.05);gond.add(h);
   gond.position.set(Math.cos(a)*9.6,Math.sin(a)*9.6,0);
   gond.userData.angle=a;
   ferrisWheel.add(gond);gondolas.push(gond);
@@ -665,10 +679,13 @@ function buildFerris(){
  var hub=sph(1.05,MAT.rose,0,0,0);ferrisWheel.add(hub);
  var hubText=textSprite('Manish ♥ Shivani',{size:88,color:'#ffffff',width:6.4});
  hubText.position.set(0,0,1.4);ferrisWheel.add(hubText);
- for(var j=0;j<28;j++){
-  var b=j/28*Math.PI*2;
-  ferrisWheel.add(sph(.24,new THREE.MeshBasicMaterial({color:j%2?0xffd98a:0xff8fb8}),
-   Math.cos(b)*9.6,Math.sin(b)*9.6,.34));
+ for(var j=0;j<36;j++){
+  var b=j/36*Math.PI*2;
+  var bulbCol=[0xffd98a,0xff8fb8,0x53d8e8][j%3];
+  ferrisWheel.add(sph(.23,new THREE.MeshBasicMaterial({color:bulbCol}),
+   Math.cos(b)*9.6,Math.sin(b)*9.6,.36));
+  ferrisWheel.add(sph(.23,new THREE.MeshBasicMaterial({color:bulbCol}),
+   Math.cos(b)*9.6,Math.sin(b)*9.6,-.36));
  }
  g.add(ferrisWheel);
  g.position.set(0,0,-27);scene.add(g);
@@ -933,11 +950,20 @@ function sitAtBonfire(){
  document.getElementById('btnSit').textContent='Stand Up';
  document.getElementById('btnSit').classList.add('on');
  setHeader('Bonfire','Warm hands, warm hearts');
- toast('Bonfire ke paas baith gaye ♥');
- playSong();markVisited('bonfire');
+ toast('Baith gaye ♥ Ab Play Music dabao');
+ markVisited('bonfire');
+ showContext('Play Music 🎵',function(){
+  playSong();
+  document.getElementById('musicPill').classList.add('show');
+  toast('♪ Humsafar – Bonfire TV');
+  hideContext();
+ });
 }
 function standUp(){
  mode='walk';
+ song.pause();songPlaying=false;
+ document.getElementById('musicPill').classList.remove('show','playing');
+ hideContext();
  if(preSit){couple.position.set(preSit.x,0,preSit.z);heading=preSit.heading;couple.rotation.y=heading}
  setState('walk',0);
  document.getElementById('btnSit').textContent='Sit';
@@ -996,13 +1022,22 @@ function poseCharacters(dt,moving){
  if(stateTime>0)stateTime-=dt;else if(state!=='walk')setState('walk',0);
  var t=clock.elapsedTime;
  boy.position.y=0;girl.position.y=0;
+ boy.position.x=-.62;girl.position.x=.62;
  boy.rotation.set(0,0,0);girl.rotation.set(0,0,0);
+ bp.armL.rotation.z=bp.armR.rotation.z=gp.armL.rotation.z=gp.armR.rotation.z=0;
  if(state==='hug'){
-  boy.rotation.y=.55;girl.rotation.y=-.55;
-  bp.armL.rotation.x=-1.25;bp.armR.rotation.x=-1.25;
-  gp.armL.rotation.x=-1.25;gp.armR.rotation.x=-1.25;
+  // real hug: paas aake aamne-saamne, baahein ek dusre ke gird
+  var squeeze=.5+Math.sin(t*2.2)*.06;
+  boy.position.x=-squeeze;girl.position.x=squeeze;
+  boy.rotation.y=1.28;girl.rotation.y=-1.28;
+  boy.rotation.z=.07;girl.rotation.z=-.07;
+  bp.armL.rotation.x=-1.45;bp.armR.rotation.x=-1.45;
+  bp.armL.rotation.z=.85;bp.armR.rotation.z=-.85;
+  gp.armL.rotation.x=-1.45;gp.armR.rotation.x=-1.45;
+  gp.armL.rotation.z=.85;gp.armR.rotation.z=-.85;
   bp.legL.rotation.x=bp.legR.rotation.x=gp.legL.rotation.x=gp.legR.rotation.x=0;
-  boy.position.y=girl.position.y=Math.abs(Math.sin(t*3))*.09;
+  boy.position.y=girl.position.y=Math.abs(Math.sin(t*2.2))*.05;
+  bp.head.rotation.z=.18;gp.head.rotation.z=-.18;
  }else if(state==='dance'){
   couple.rotation.y=heading+Math.sin(t*2.2)*.85;
   boy.rotation.y=Math.sin(t*4.4)*.9;girl.rotation.y=t*3.4%(Math.PI*2);
