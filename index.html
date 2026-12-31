@@ -127,10 +127,10 @@ var cruiseT=0,swingAngle=0;
 var song=document.getElementById('song'),songPlaying=false;
 
 var MAT={
- sand:new THREE.MeshLambertMaterial({color:0xf2c9b8}),
- grass:new THREE.MeshLambertMaterial({color:0x3f9e63}),
+ sand:new THREE.MeshLambertMaterial({color:0xe8b4a6}),
+ grass:new THREE.MeshLambertMaterial({color:0x2e7d52}),
  path:new THREE.MeshLambertMaterial({color:0xffd9e8}),
- water:new THREE.MeshLambertMaterial({color:0x1fb6c9}),
+ water:new THREE.MeshLambertMaterial({color:0x1287a0}),
  trunk:new THREE.MeshLambertMaterial({color:0x8a5a3b}),
  leaf:new THREE.MeshLambertMaterial({color:0x1f9e8a}),
  bush:new THREE.MeshLambertMaterial({color:0x2e8b6e}),
@@ -168,8 +168,8 @@ function photoTexture(src){var t=new THREE.TextureLoader().load(src);t.encoding=
 
 function init(){
  scene=new THREE.Scene();
- scene.background=new THREE.Color(0x1b2452);
- scene.fog=new THREE.Fog(0x1b2452,55,130);
+ scene.background=new THREE.Color(0x101736);
+ scene.fog=new THREE.Fog(0x101736,50,125);
  camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,300);
  renderer=new THREE.WebGLRenderer({antialias:true});
  renderer.setSize(innerWidth,innerHeight);
@@ -178,8 +178,8 @@ function init(){
  document.getElementById('game').appendChild(renderer.domElement);
  clock=new THREE.Clock();
 
- scene.add(new THREE.HemisphereLight(0xbfd4ff,0x4a2c5a,.95));
- var moonLight=new THREE.DirectionalLight(0xfff2cf,.75);
+ scene.add(new THREE.HemisphereLight(0x8fa8e8,0x3a2148,.58));
+ var moonLight=new THREE.DirectionalLight(0xffe9c4,.42);
  moonLight.position.set(18,34,12);scene.add(moonLight);
  var warm=new THREE.PointLight(0xffb36b,.9,42);warm.position.set(0,7,4);scene.add(warm);
 
@@ -189,7 +189,7 @@ function init(){
  boy=makeBoy();girl=makeGirl();
  boy.position.set(-.62,0,0);girl.position.set(.62,0,0);
  couple.add(boy);couple.add(girl);
- couple.position.set(0,0,24);couple.rotation.y=Math.PI;
+ couple.position.set(0,0,29);couple.rotation.y=Math.PI;
  scene.add(couple);
 
  addEventListener('resize',function(){
@@ -321,7 +321,7 @@ function buildGallery(){
  var heart=textSprite('♥',{size:130,color:'#ff4d84',width:2.2,glow:'rgba(255,77,132,1)',glowBlur:42});
  heart.position.set(0,5.35,3.9);g.add(heart);
  var sign=textSprite('THE LOVE GALLERY',{size:82,color:'#ffd98a',width:10,glow:'rgba(255,183,3,.9)'});
- sign.position.set(0,6.9,3.9);g.add(sign);
+ sign.position.set(0,6.75,4.35);g.add(sign);
  [-3.6,3.6].forEach(function(x){
   g.add(box(2.1,2.1,.22,new THREE.MeshBasicMaterial({color:0xffe9a8}),x,3.5,3.58));
   g.add(box(2.5,.4,.7,MAT.darkWood,x,2.25,3.75));
@@ -519,7 +519,7 @@ function makeCharacter(cfg){
  parts.legL=leg(-1);parts.legR=leg(1);
  // body
  if(cfg.dress){
-  var skirt=mesh(new THREE.ConeGeometry(1.02,1.55,18),cfg.dressMat,0,1.55,0);g.add(skirt);
+  var skirt=mesh(new THREE.ConeGeometry(1.22,1.65,18),cfg.dressMat,0,1.5,0);g.add(skirt);
   var torso=cyl(.52,.62,1.05,cfg.topMat,0,2.55,0);g.add(torso);
  }else{
   var body=cyl(.58,.68,1.5,cfg.topMat,0,1.95,0);g.add(body);
@@ -557,14 +557,14 @@ function makeCharacter(cfg){
   var sm2=mesh(new THREE.TorusGeometry(.17,.035,8,16,Math.PI),
    new THREE.MeshBasicMaterial({color:0xa4133c}),0,-.26,.93);
   sm2.rotation.z=Math.PI;headG.add(sm2);
-  var backHair=box(1.25,2.9,.5,hairMat,0,-1.55,-.62);headG.add(backHair);
-  var sideL=box(.34,2.1,.4,hairMat,-.78,-1.05,-.1);headG.add(sideL);
-  var sideR=box(.34,2.1,.4,hairMat,.78,-1.05,-.1);headG.add(sideR);
+  var backHair=cyl(.52,.68,2.15,hairMat,0,-1.28,-.55);backHair.scale.z=.62;headG.add(backHair);
+  var sideL=cyl(.17,.22,1.9,hairMat,-.74,-.95,-.08);headG.add(sideL);
+  var sideR=cyl(.17,.22,1.9,hairMat,.74,-.95,-.08);headG.add(sideR);
   // white bow
   var bowMat=new THREE.MeshLambertMaterial({color:0xffffff});
-  var bowL=mesh(new THREE.ConeGeometry(.3,.62,8),bowMat,-.34,.92,.18);bowL.rotation.z=1.25;headG.add(bowL);
-  var bowR=mesh(new THREE.ConeGeometry(.3,.62,8),bowMat,.34,.92,.18);bowR.rotation.z=-1.25;headG.add(bowR);
-  headG.add(sph(.17,MAT.rose,0,.92,.24));
+  var bowL=mesh(new THREE.ConeGeometry(.42,.85,8),bowMat,-.44,1.02,-.05);bowL.rotation.z=1.25;headG.add(bowL);
+  var bowR=mesh(new THREE.ConeGeometry(.42,.85,8),bowMat,.44,1.02,-.05);bowR.rotation.z=-1.25;headG.add(bowR);
+  headG.add(sph(.23,MAT.rose,0,1.02,.02));
  }else{
   var hairMat2=new THREE.MeshLambertMaterial({color:0x1d1611});
   var curls=[[-.55,.52,-.1],[0,.72,-.16],[.55,.52,-.1],[-.72,.18,-.2],[.72,.18,-.2],[-.34,.66,.34],[.34,.66,.34],[0,.58,.48]];
@@ -621,6 +621,7 @@ function setupControls(){
 
 function setState(s,dur){
  state=s;stateTime=dur||3;
+ if(s!=='dance'&&couple)couple.rotation.y=heading;
  ['btnHug','btnDance','btnSit'].forEach(function(id){document.getElementById(id).classList.remove('on')});
  var map={hug:'btnHug',dance:'btnDance',sit:'btnSit'};
  if(map[s])document.getElementById(map[s]).classList.add('on');
@@ -743,9 +744,10 @@ function poseCharacters(dt,moving){
   bp.legL.rotation.x=bp.legR.rotation.x=gp.legL.rotation.x=gp.legR.rotation.x=0;
   boy.position.y=girl.position.y=Math.abs(Math.sin(t*3))*.09;
  }else if(state==='dance'){
-  boy.rotation.y=Math.sin(t*2.6)*.7;girl.rotation.y=-Math.sin(t*2.6)*.7;
-  boy.position.y=Math.abs(Math.sin(t*5.2))*.34;
-  girl.position.y=Math.abs(Math.cos(t*5.2))*.34;
+  couple.rotation.y=heading+Math.sin(t*2.2)*.85;
+  boy.rotation.y=Math.sin(t*4.4)*.9;girl.rotation.y=t*3.4%(Math.PI*2);
+  boy.position.y=Math.abs(Math.sin(t*5.2))*.5;
+  girl.position.y=Math.abs(Math.cos(t*5.2))*.5;
   bp.armL.rotation.x=-2.4+Math.sin(t*5.2)*.5;bp.armR.rotation.x=-2.4-Math.sin(t*5.2)*.5;
   gp.armL.rotation.x=-2.4-Math.cos(t*5.2)*.5;gp.armR.rotation.x=-2.4+Math.cos(t*5.2)*.5;
   bp.legL.rotation.x=Math.sin(t*5.2)*.6;bp.legR.rotation.x=-Math.sin(t*5.2)*.6;
