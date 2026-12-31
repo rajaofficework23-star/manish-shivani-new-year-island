@@ -64,6 +64,9 @@ canvas{display:block}
  #header{padding:6px 18px 8px}
  #header .big{font-size:16px}
 }
+#loadBarWrap{width:min(420px,80vw);height:12px;margin-top:20px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}
+#loadBar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#ff8fb8,#ffd98a);transition:width .25s}
+#loadPct{margin-top:9px;color:#ffd9e8;font-size:14.5px;font-weight:700}
 #loading{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(180deg,#141b3d,#33104d 60%,#571845);text-align:center;padding:24px;transition:opacity .6s}
 #loading.hide{opacity:0;pointer-events:none}
 #loading .arch{padding:10px 26px;border:2px solid rgba(255,217,138,.9);border-bottom:0;border-radius:999px 999px 0 0;color:#ffd98a;letter-spacing:.3em;font-size:11px;text-transform:uppercase}
@@ -130,7 +133,7 @@ canvas{display:block}
   <span class="arch">Welcome to our island</span>
   <h1>Manish <span>♥</span> Shivani</h1>
   <p>Shivani, aaj raat ye 3D island sirf tumhare liye sajaya hai.<br>Joystick se hum dono ko ghumao, har jagah kuch chhupa hai.</p>
-  <div class="startRow"><button id="startBtn" disabled>Island ban raha hai...</button><button id="landscapeBtn">Landscape me khelo 📱↻</button></div>
+  <div id="loadBarWrap"><div id="loadBar"></div></div><div id="loadPct">Island saj raha hai... 0%</div><div class="startRow"><button id="startBtn" disabled>Island ban raha hai...</button><button id="landscapeBtn">Landscape me khelo 📱↻</button></div>
 </div>
 
 <audio id="song" src="assets/humsafar.mp3" loop preload="none"></audio>
@@ -215,15 +218,45 @@ function init(){
  moonLight.position.set(18,34,12);scene.add(moonLight);
  var warm=new THREE.PointLight(0xffb36b,.9,42);warm.position.set(0,7,4);scene.add(warm);
 
- buildSky();buildIsland();buildEntrance();buildGallery();buildBonfire();
- buildLetterSpot();buildDanceFloor();buildFerris();buildHugSpot();buildCruise();
- couple=new THREE.Group();
- boy=makeBoy();girl=makeGirl();
- boy.position.set(-.62,0,0);girl.position.set(.62,0,0);
- couple.add(boy);couple.add(girl);
- couple.position.set(0,0,29);couple.rotation.y=Math.PI;
- scene.add(couple);
+ var steps=[
+  ['Aasmaan saj raha hai',buildSky],
+  ['Island ban raha hai',buildIsland],
+  ['Welcome gate lag raha hai',buildEntrance],
+  ['Photo gallery saj rahi hai',buildGallery],
+  ['Bonfire jal raha hai',buildBonfire],
+  ['2027 wala letter aa raha hai',buildLetterSpot],
+  ['Dance floor ban raha hai',buildDanceFloor],
+  ['Jhula lag raha hai',buildFerris],
+  ['Hug wali jagah saj rahi hai',buildHugSpot],
+  ['Cruise aa raha hai',buildCruise],
+  ['Manish Shivani aa rahe hain',function(){
+    couple=new THREE.Group();
+    boy=makeBoy();girl=makeGirl();
+    boy.position.set(-.62,0,0);girl.position.set(.62,0,0);
+    couple.add(boy);couple.add(girl);
+    couple.position.set(0,0,29);couple.rotation.y=Math.PI;
+    scene.add(couple);
+  }]
+ ];
+ var stepI=0;
+ function runStep(){
+  if(stepI<steps.length){
+   var pct=Math.round(stepI/steps.length*100);
+   document.getElementById('loadBar').style.width=pct+'%';
+   document.getElementById('loadPct').textContent=steps[stepI][0]+'... '+pct+'%';
+   try{steps[stepI][1]()}catch(e){}
+   stepI++;
+   setTimeout(runStep,30);
+   return;
+  }
+  document.getElementById('loadBar').style.width='100%';
+  document.getElementById('loadPct').textContent='Island taiyaar hai ♥ 100%';
+  finishInit();
+ }
+ runStep();
+}
 
+function finishInit(){
  addEventListener('resize',function(){
   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
   renderer.setSize(innerWidth,innerHeight);
@@ -238,7 +271,7 @@ function init(){
   toast('Joystick se ghumao, screen ghuma ke chaaron taraf dekho ♥');
  }
  btn.onclick=startGame;
- document.getElementById('landscapeBtn').onclick=function(){
+ var lb=document.getElementById('landscapeBtn');if(lb)lb.onclick=function(){
   var el=document.documentElement;
   var p=el.requestFullscreen?el.requestFullscreen():Promise.resolve();
   Promise.resolve(p).then(function(){
