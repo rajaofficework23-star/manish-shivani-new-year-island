@@ -260,9 +260,11 @@ function buildSky(){
   pos.push(Math.cos(a)*Math.cos(e)*r,Math.sin(e)*r,Math.sin(a)*Math.cos(e)*r);
  }
  starGeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
- scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffffff,size:1.15,sizeAttenuation:false})));
- var moon=sph(5,new THREE.MeshBasicMaterial({color:0xfff6d8}),-26,34,-72);scene.add(moon);
- var glow=sph(7.4,new THREE.MeshBasicMaterial({color:0xffedb5,transparent:true,opacity:.22}),-26,34,-73);scene.add(glow);
+ scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffffff,size:1.6,sizeAttenuation:false,fog:false})));
+ var moon=sph(5,new THREE.MeshBasicMaterial({color:0xfff6d8,fog:false}),-26,34,-72);scene.add(moon);
+ var glowTex=heartTexture('#ffedb5');
+ var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffe9a8,transparent:true,opacity:.5,fog:false,depthWrite:false}));
+ glow.position.set(-26,34,-74);glow.scale.set(26,26,1);scene.add(glow);
 }
 
 function palm(x,z,s,lean){
@@ -482,7 +484,7 @@ function buildGalleryInterior(){
   g.add(bar);
  });
  var neon=textSprite('Our Gallery ♥','#ff8fb8',64);
- neon.position.set(cx,7.15,cz-8.2);neon.scale.set(9,2.3,1);g.add(neon);
+ neon.position.set(cx,6.65,cz-8.2);neon.scale.set(8,2,1);g.add(neon);
  // sofa + plants inside
  g.add(box(6,1.1,2,new THREE.MeshLambertMaterial({color:0x7b4b94}),cx,.75,cz+5.6));
  g.add(box(6,1.7,.7,new THREE.MeshLambertMaterial({color:0x8e5aa8}),cx,1.5,cz+6.5));
@@ -1117,7 +1119,17 @@ function animate(){
    couple.position.y+Math.sin(camPitch)*cd,
    couple.position.z+Math.cos(camYaw)*Math.cos(camPitch)*cd);
  }
+ if(mode==='gallery'){
+  camPos.x=Math.max(79.5,Math.min(100.5,camPos.x));
+  camPos.y=Math.max(2.5,Math.min(7.3,camPos.y));
+  camPos.z=Math.max(-7.8,Math.min(8.4,camPos.z));
+ }
  camera.position.lerp(camPos,Math.min(dt*4.2,1));
+ if(mode==='gallery'){
+  camera.position.x=Math.max(79.5,Math.min(100.5,camera.position.x));
+  camera.position.y=Math.max(2.5,Math.min(7.3,camera.position.y));
+  camera.position.z=Math.max(-7.8,Math.min(8.4,camera.position.z));
+ }
  camera.lookAt(camTarget);
  // Sit button only near bonfire (or while seated for Stand Up)
  var sitBtn=document.getElementById('btnSit');
