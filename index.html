@@ -82,6 +82,12 @@ canvas{display:block}
 <div id="game"></div>
 
 <div id="header"><div class="small" id="headSmall">Welcome to our island</div><div class="big" id="headBig">Manish ♥ Shivani</div></div>
+<button id="memoryBtn" style="position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:11;display:none;padding:11px 26px;border:0;border-radius:999px;background:#ff8fb8;color:#40122a;font-size:15px;font-weight:800;cursor:pointer">View Memory</button>
+<div class="overlay" id="memoryOverlay"><div class="panel" style="max-width:520px">
+<button class="x" onclick="closeOverlay('memoryOverlay')">×</button>
+<img id="memoryImg" src="" alt="" style="width:100%;border-radius:16px">
+<p id="memoryCap" style="text-align:center;margin-top:12px"></p>
+</div></div>
 <button id="musicPill"><img src="assets/cover.jpg" alt=""><span>Humsafar</span><span class="eqbars"><span></span><span></span><span></span></span></button>
 <div id="toast"></div>
 <button id="contextBtn"></button>
@@ -179,7 +185,7 @@ var MAT={
  sand:new THREE.MeshLambertMaterial({color:0xd9a08e}),
  grass:new THREE.MeshLambertMaterial({color:0x1f6b45}),
  path:new THREE.MeshLambertMaterial({color:0xffd9e8}),
- water:new THREE.MeshLambertMaterial({color:0x0b5e78}),
+ water:new THREE.MeshLambertMaterial({color:0x0e7d9e}),
  trunk:new THREE.MeshLambertMaterial({color:0x8a5a3b}),
  leaf:new THREE.MeshLambertMaterial({color:0x177a68}),
  bush:new THREE.MeshLambertMaterial({color:0x1f6b52}),
@@ -385,8 +391,8 @@ function groundTexture(base,dots){
 }
 function buildIsland(){
  MAT.grass.map=groundTexture('#1f6b45',['#2e8b57','#175c3a','#3fae6a','#123f2a']);
- MAT.sand.map=groundTexture('#d9a08e',['#eec3ae','#c98d76','#f4d7c4']);
- MAT.water.map=groundTexture('#0b5e78',['#1287a0','#0a4a63','#1fb6c9']);
+ MAT.sand.map=groundTexture('#e8b7c4',['#f6d3dc','#dda0b2','#fbe7ec']);
+ MAT.water.map=groundTexture('#0e7d9e',['#14a3c4','#0b6484','#3fd4e8']);
  MAT.water.map.repeat.set(30,30);
  var water=mesh(new THREE.CircleGeometry(120,48),MAT.water,0,-.32,0);
  water.rotation.x=-Math.PI/2;scene.add(water);
@@ -485,8 +491,8 @@ var galleryReturn=null;
 function buildGalleryInterior(){
  var g=new THREE.Group();
  var cx=90,cz=-130;
- var wallMat=new THREE.MeshLambertMaterial({color:0x2a2140});
- var wallMat2=new THREE.MeshLambertMaterial({color:0x352a52});
+ var wallMat=new THREE.MeshLambertMaterial({color:0x5a3423});
+ var wallMat2=new THREE.MeshLambertMaterial({color:0x6b4029});
  // floor + rug
  g.add(box(38,.3,28,new THREE.MeshLambertMaterial({color:0x4a3226}),cx,-.15,cz));
  var rug=mesh(new THREE.CircleGeometry(6.5,32),new THREE.MeshLambertMaterial({color:0xff8fb8}),cx,.03,cz+1);
@@ -556,9 +562,11 @@ function enterGallery(){
  toast('Gallery ke andar aa gaye ♥ Screen ghuma ke diwadein dekho');
  markVisited('gallery');
  showContext('Bahar niklo 🚪',exitGallery);
+ document.getElementById('memoryBtn').style.display='block';
 }
 function exitGallery(){
  mode='walk';
+ document.getElementById('memoryBtn').style.display='none';
  if(galleryReturn){couple.position.set(galleryReturn.x,0,galleryReturn.z);heading=galleryReturn.heading;couple.rotation.y=heading}
  camYaw=0;camPitch=.72;camDist=24;
  hideContext();
@@ -576,7 +584,12 @@ function buildBonfire(){
  g.add(box(.6,2,.6,MAT.darkWood,-3.8,1,-6.4));
  g.add(box(.6,2,.6,MAT.darkWood,3.8,1,-6.4));
  var heart=textSprite('♥',{size:120,color:'#ff4d84',width:1.9,glowBlur:40});
- heart.position.set(0,8.6,-6.2);g.add(heart);
+ heart.position.set(0,8.6,-6.2);heart.scale.set(3.2,3.2,1);
+ for(var gi=0;gi<16;gi++){
+  var gx=-5.2+gi*.7;
+  g.add(sph(.3,new THREE.MeshLambertMaterial({color:gi%2?0x2e8b57:0xff8fb8}),gx,7.9,-6.05));
+  g.add(sph(.16,new THREE.MeshBasicMaterial({color:0xffd98a}),gx,7.45,-6.0));
+ }g.add(heart);
  var cols=[0x2ec4b6,0xff8fb8,0xffd98a];
  [-6.2,6.2].forEach(function(x){
   for(var i=0;i<6;i++)g.add(sph(.48,new THREE.MeshLambertMaterial({color:cols[i%3]}),x+(i%2?.3:-.3),.55+i*.95,-6.3));
@@ -630,7 +643,7 @@ function buildLetterSpot(){
  g.add(cyl(.13,.13,1.1,MAT.darkWood,0,.55,2.6));
  g.position.set(21,0,9);g.rotation.y=-.72;scene.add(g);
  zones.push({id:'letter',x:18.5,z:8,r:6.8,small:'2027 Wish Ceremony',big:'Ek letter, tumhare naam',
-  btn:'Read the Letter ❤️',action:function(){showOverlay('letterOverlay');markVisited('letter')}});
+  btn:'Read the Letter ❤️',action:function(){openLetter();markVisited('letter')}});
 }
 
 function buildDanceFloor(){
@@ -641,6 +654,10 @@ function buildDanceFloor(){
    -4.3+i*1.72,.24,-4.3+j*1.72));
  }
  g.add(box(11.5,6.8,.5,new THREE.MeshLambertMaterial({color:0x1d2450}),0,3.4,-5.6));
+ var arch=mesh(new THREE.TorusGeometry(6.4,.22,10,40,Math.PI),new THREE.MeshBasicMaterial({color:0xff8fb8}),0,.4,-5.2);
+ g.add(arch);
+ var arch2=mesh(new THREE.TorusGeometry(5.7,.14,10,40,Math.PI),new THREE.MeshBasicMaterial({color:0x53d8e8}),0,.4,-5.2);
+ g.add(arch2);
  var neonCols=[0xffd60a,0xff4d84,0x00c2ff,0xff8fb8,0x2ec4b6];
  for(var k=0;k<9;k++)
   g.add(box(.24,5.6,.16,new THREE.MeshBasicMaterial({color:neonCols[k%5]}),-4.8+k*1.2,3.1,-5.28));
@@ -867,6 +884,17 @@ function setupControls(){
   if(song.paused){playSong();toast('♪ Humsafar chal raha hai')}
   else{song.pause();songPlaying=false;this.classList.remove('playing');toast('Gaana ruk gaya')}
  };
+ document.getElementById('memoryBtn').onclick=function(){
+  var names=['photo1','photo2','photo3','photo4','photo5'];
+  var caps=['Tum saath ho to har jagah jannat hai ♥','Ye muskurahat hi meri daulat hai ♥','Tumhari baahon me hi mera ghar hai ♥','Har yaad tumse shuru hoti hai ♥','Hamesha aise hi saath rehna ♥'];
+  var spotsX=[78.5,90,101.5,71.5,108.5];
+  var best=0,bd=1e9;
+  spotsX.forEach(function(x,i){var d=Math.abs(couple.position.x-x);if(d<bd){bd=d;best=i}});
+  var img=document.getElementById('memoryImg');
+  img.src=(window.PHOTO_DATA&&PHOTO_DATA[names[best]])||('assets/'+names[best]+'.jpg');
+  document.getElementById('memoryCap').textContent=caps[best];
+  showOverlay('memoryOverlay');
+ };
  setupCameraDrag();
  document.getElementById('btnRun').onclick=function(){
   running=!running;this.classList.toggle('on',running);
@@ -899,6 +927,21 @@ function playSong(){
  if(pill)pill.classList.add('playing');
 }
 function showOverlay(id){document.getElementById(id).classList.add('show')}
+var letterTimer=null;
+function openLetter(){
+ showOverlay('letterOverlay');
+ var paras=document.querySelectorAll('#letterOverlay .panel p');
+ var full=[];
+ paras.forEach(function(el){full.push(el.textContent);el.textContent=''});
+ var pi=0,ci=0;
+ clearInterval(letterTimer);
+ letterTimer=setInterval(function(){
+  if(pi>=full.length){clearInterval(letterTimer);return}
+  ci+=2;
+  paras[pi].textContent=full[pi].slice(0,ci);
+  if(ci>=full[pi].length){pi++;ci=0}
+ },24);
+}
 function closeOverlay(id){document.getElementById(id).classList.remove('show')}
 window.closeOverlay=closeOverlay;
 function closeFinal(){
@@ -927,13 +970,31 @@ function markVisited(id){
  }
 }
 
+var cruiseStage=0;
 function goToCruise(){
  if(mode==='cruise')return;
- mode='cruise';cruiseT=0;markVisited('cruise');
- setHeader('Midnight Cruise · Just for you','Sailing back to the dock…');
- toast('A little spark for the two of you ✨');
- setTimeout(burstFireworks,1200);
- showContext('Return to island',function(){endCruise()});
+ mode='cruise';cruiseT=0;cruiseStage=0;
+ setHeader('Midnight Cruise · Just for you','Walking aboard together…');
+ hideContext();
+ setTimeout(function(){
+  if(mode!=='cruise')return;
+  cruiseStage=1;
+  setHeader('Midnight Cruise · Just for you','Ready to light up our 2027?');
+  showContext('Launch Fireworks ✨',function(){
+   cruiseStage=2;
+   setHeader('Midnight Cruise · Just for you','A little spark. A sky full of love.');
+   playCrackers();
+   burstFireworks();
+   setTimeout(burstFireworks,600);setTimeout(burstFireworks,1200);
+   setTimeout(burstFireworks,1800);setTimeout(burstFireworks,2400);
+   var sky=textSprite('HAPPY NEW YEAR',{size:110,color:'#ffffff',width:26,weight:'800',glow:'rgba(255,217,138,1)',glowBlur:40});
+   sky.position.set(0,34,-70);scene.add(sky);
+   var skyName=textSprite('Shivani ♥',{size:120,color:'#ff8fb8',width:16,italic:true,glow:'rgba(255,77,132,1)',glowBlur:44});
+   skyName.position.set(0,28,-70);scene.add(skyName);
+   setTimeout(function(){scene.remove(sky);scene.remove(skyName)},9000);
+   showContext('Return to island',function(){endCruise()});
+  });
+ },3500);
 }
 function endCruise(){
  mode='walk';
