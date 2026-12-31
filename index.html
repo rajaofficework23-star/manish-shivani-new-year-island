@@ -2,420 +2,898 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Manish ♥ Shivani — New Year Island</title>
-<meta name="description" content="Shivani ke liye Manish ka New Year Island surprise">
+<meta name="description" content="Shivani ke liye Manish ka 3D New Year Island surprise">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--pink:#ff8fb8;--rose:#ff4d84;--deep:#c9184a;--gold:#ffd98a;--cream:#fff5f7;--muted:#ffc9da}
-html,body{height:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#1a0b2e;color:var(--cream);overflow:hidden}
-h1,h2,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600}
-button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-img{display:block;max-width:100%}
-.sky{position:fixed;inset:0;z-index:0;background:radial-gradient(2px 2px at 12% 16%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 82% 10%,#ffe9f3 50%,transparent 51%),radial-gradient(2px 2px at 66% 28%,#ffd98a 50%,transparent 51%),radial-gradient(1.5px 1.5px at 28% 38%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 92% 44%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 6% 58%,#ffd9e8 50%,transparent 51%),linear-gradient(180deg,#170833 0%,#33104d 42%,#571845 72%,#220d38 100%)}
-.moon{position:fixed;top:30px;right:26px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffbe9,#ffe9a8 62%,#f5cf7a);box-shadow:0 0 42px 14px rgba(255,217,138,.45);z-index:0}
-#petals{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.petal{position:absolute;top:-24px;color:#ffb3c9;opacity:.75;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(112vh) rotate(320deg)}}
-.screen{position:fixed;inset:0;z-index:2;overflow-y:auto;overflow-x:hidden;padding:0 20px 118px;opacity:0;pointer-events:none;transform:translateX(46px);transition:opacity .45s ease,transform .45s ease;scrollbar-width:none}
-.screen::-webkit-scrollbar{display:none}
-.screen.active{opacity:1;pointer-events:auto;transform:none}
-.inner{max-width:520px;margin:0 auto}
-.kicker{letter-spacing:.34em;text-transform:uppercase;font-size:11px;color:var(--gold);text-align:center}
-.title{font-size:38px;line-height:1.16;text-align:center;margin:12px 0 10px;text-shadow:0 4px 26px rgba(255,77,132,.45)}
-.sub{text-align:center;color:var(--muted);line-height:1.65;font-size:15px}
-.btn{display:block;margin:26px auto 0;padding:16px 34px;border-radius:999px;background:linear-gradient(135deg,var(--rose),var(--deep));color:#fff;font-size:17px;font-weight:700;box-shadow:0 12px 34px rgba(255,77,132,.5);animation:pulse 1.9s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-.back{position:sticky;top:16px;z-index:5;display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);font-weight:700;font-size:14px}
-.head{padding:34px 0 6px}
-#welcome{padding:0 0 118px}
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
-.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,8,51,.34) 0%,rgba(23,8,51,.05) 36%,rgba(26,11,46,.88) 82%,#1a0b2e 100%)}
-.hero .content{position:relative;padding:0 24px 54px;text-align:center}
-.arch{display:inline-block;padding:10px 26px;border:2px solid rgba(255,217,138,.9);border-bottom:0;border-radius:999px 999px 0 0;color:var(--gold);letter-spacing:.3em;font-size:11px;text-transform:uppercase;background:rgba(26,11,46,.35)}
-.hero h1{font-size:46px;line-height:1.14;margin:16px 0 8px;text-shadow:0 6px 34px rgba(0,0,0,.65)}
-.hero h1 .heart{color:var(--pink)}
-.hero p{color:#ffe3ee;line-height:1.65}
-.count{margin-top:18px;color:var(--gold);font-family:Georgia,serif;font-size:19px;letter-spacing:.14em}
-.progress{display:flex;justify-content:center;gap:9px;margin:20px 0 4px;font-size:21px}
-.progress span{opacity:.28;transition:.4s}
-.progress span.done{opacity:1;transform:scale(1.18)}
-.map{position:relative;height:470px;margin:18px auto 4px;border-radius:38px;background:radial-gradient(ellipse 74% 58% at 50% 54%,#3d7a52 0%,#2c5c3e 55%,#1e422c 78%,transparent 79%),radial-gradient(ellipse 96% 84% at 50% 56%,#e8cf9a 0%,#d9b978 62%,transparent 63%),linear-gradient(180deg,#274b73,#173a5e 60%,#102c49);box-shadow:inset 0 0 0 2px rgba(255,255,255,.16),0 24px 60px rgba(0,0,0,.45);overflow:hidden}
-.palm{position:absolute;font-size:42px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
-.big-heart{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);font-size:54px;color:var(--rose);text-shadow:0 0 34px rgba(255,77,132,.95);animation:beat 1.5s ease-in-out infinite}
-@keyframes beat{0%,100%{transform:translate(-50%,-50%) scale(1)}30%{transform:translate(-50%,-50%) scale(1.16)}}
-.spot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;z-index:3}
-.spot .pin{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:29px;background:rgba(255,245,247,.94);box-shadow:0 0 0 5px rgba(255,143,184,.4),0 12px 28px rgba(0,0,0,.45);animation:bob 2.2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.spot .lbl{padding:5px 13px;border-radius:999px;background:rgba(26,11,46,.82);border:1px solid rgba(255,217,138,.55);font-size:12.5px;font-weight:700;white-space:nowrap}
-.spot.done .pin{background:#ffd9e8;box-shadow:0 0 0 5px rgba(255,217,138,.65),0 12px 28px rgba(0,0,0,.45)}
-.hint{text-align:center;color:var(--muted);margin-top:16px;line-height:1.6;font-size:14.5px}
-#finalBtn{display:none}
-#finalBtn.show{display:block}
-.card{margin-top:24px;padding:24px 22px;border-radius:28px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);backdrop-filter:blur(8px);box-shadow:0 22px 54px rgba(0,0,0,.36)}
-.photo{border-radius:24px;overflow:hidden;border:3px solid rgba(255,255,255,.75);box-shadow:0 20px 46px rgba(0,0,0,.5);background:#2a1040}
-.photo img{width:100%;aspect-ratio:1;object-fit:cover}
-.caption{text-align:center;margin-top:16px;font-family:Georgia,serif;font-size:19px;line-height:1.5;color:#ffe3ee}
-.dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
-.dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
-.dots span.on{background:var(--pink);transform:scale(1.35)}
-.navrow{display:flex;justify-content:space-between;gap:14px;margin-top:20px}
-.navrow button{flex:1;padding:15px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);font-weight:700}
-.navrow button.primary{background:linear-gradient(135deg,var(--rose),var(--deep));border:0;box-shadow:0 10px 28px rgba(255,77,132,.45)}
-.fire{position:relative;height:150px;margin-top:8px}
-.flame{position:absolute;left:50%;bottom:34px;width:54px;height:96px;transform-origin:50% 100%;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 82%,#fff3b0 0%,#ffb703 34%,#fb8500 62%,rgba(220,47,2,0) 78%);animation:flick .55s ease-in-out infinite alternate}
-.flame.f2{width:38px;height:72px;margin-left:-44px;animation-duration:.42s}
-.flame.f3{width:38px;height:78px;margin-left:8px;animation-duration:.64s}
-@keyframes flick{from{transform:translateX(-50%) scaleY(1) rotate(-2.4deg)}to{transform:translateX(-50%) scaleY(1.13) rotate(2.6deg)}}
-.logs{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:40px;letter-spacing:-8px}
-.cover{width:210px;margin:6px auto 0;border-radius:22px;overflow:hidden;border:3px solid rgba(255,217,138,.8);box-shadow:0 22px 50px rgba(0,0,0,.55)}
-.lyrics{text-align:center;font-family:Georgia,serif;font-style:italic;font-size:18.5px;line-height:1.75;color:#ffe3ee;margin-top:20px}
-.eq{display:flex;justify-content:center;align-items:flex-end;gap:5px;height:34px;margin-top:18px}
-.eq span{width:6px;height:8px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--rose))}
-.eq.playing span{animation:eq .7s ease-in-out infinite alternate}
-.eq span:nth-child(2){animation-delay:.14s}.eq span:nth-child(3){animation-delay:.28s}.eq span:nth-child(4){animation-delay:.1s}.eq span:nth-child(5){animation-delay:.34s}.eq span:nth-child(6){animation-delay:.2s}.eq span:nth-child(7){animation-delay:.42s}
-@keyframes eq{from{height:7px}to{height:32px}}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
-.duo .photo img{aspect-ratio:.82}
-.duo h3{font-family:Georgia,serif;text-align:center;margin-top:13px;font-size:21px}
-.duo p{text-align:center;color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:5px}
-.mid-heart{text-align:center;font-size:36px;color:var(--rose);margin-top:22px;animation:beat2 1.5s ease-in-out infinite}
-@keyframes beat2{0%,100%{transform:scale(1)}30%{transform:scale(1.2)}}
-.envelope{margin:34px auto 0;max-width:360px;padding:44px 24px 36px;text-align:center;border-radius:26px;background:linear-gradient(160deg,#fff5f7,#ffd9e8);color:#7a1038;box-shadow:0 28px 62px rgba(0,0,0,.5);cursor:pointer}
-.seal{width:76px;height:76px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:34px;color:#fff;background:radial-gradient(circle at 36% 32%,#ff8fb8,var(--deep));box-shadow:0 12px 30px rgba(201,24,74,.5);animation:pulse 1.9s ease-in-out infinite}
-.envelope h3{font-family:Georgia,serif;font-size:25px;margin-top:18px}
-.envelope p{margin-top:7px;color:#a4133c}
-.letter{display:none;margin-top:26px;padding:32px 27px;border-radius:8px 30px 8px 30px;background:linear-gradient(170deg,#fffaf0,#ffeef4);color:#5c2440;box-shadow:0 28px 62px rgba(0,0,0,.5);line-height:1.85;font-size:16.5px}
-.letter.open{display:block;animation:rise .7s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
-.letter .dear{font-family:Georgia,serif;font-size:23px;color:#a4133c;margin-bottom:14px}
-.letter .sign{margin-top:20px;font-family:Georgia,serif;font-size:19px;color:#a4133c}
-.dance-photo{animation:sway 3.4s ease-in-out infinite;transform-origin:50% 88%}
-@keyframes sway{0%,100%{transform:rotate(-1.7deg)}50%{transform:rotate(1.7deg)}}
-#fw{position:fixed;inset:0;z-index:1;pointer-events:none}
-.hearts-pop{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
-.pop-heart{position:absolute;bottom:12%;color:var(--pink);animation:riseHeart 2.6s ease-out forwards;text-shadow:0 0 18px rgba(255,77,132,.8)}
-@keyframes riseHeart{to{transform:translateY(-72vh) rotate(24deg);opacity:0}}
-.wheel-wrap{position:relative;width:320px;height:400px;margin:26px auto 0}
-.wheel{position:absolute;left:50%;top:0;width:300px;height:300px;margin-left:-150px;border:5px solid rgba(255,217,138,.9);border-radius:50%;box-shadow:0 0 34px rgba(255,217,138,.35),inset 0 0 34px rgba(255,143,184,.22);animation:spin 26s linear infinite}
-.wheel:before,.wheel:after{content:"";position:absolute;left:50%;top:50%;width:292px;height:3px;margin:-1.5px 0 0 -146px;background:rgba(255,217,138,.55)}
-.wheel:after{transform:rotate(90deg)}
-.spoke{position:absolute;left:50%;top:50%;width:292px;height:3px;margin:-1.5px 0 0 -146px;background:rgba(255,217,138,.4)}
-.spoke.s1{transform:rotate(45deg)}.spoke.s2{transform:rotate(135deg)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.cabin{position:absolute;width:44px;height:44px;margin:-22px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(255,245,247,.95);box-shadow:0 8px 22px rgba(0,0,0,.45);animation:spinRev 26s linear infinite}
-@keyframes spinRev{to{transform:rotate(-360deg)}}
-.hub{position:absolute;left:50%;top:150px;transform:translate(-50%,-50%);z-index:3;padding:12px 18px;border-radius:999px;background:linear-gradient(135deg,var(--rose),var(--deep));font-family:Georgia,serif;font-size:16px;box-shadow:0 12px 32px rgba(255,77,132,.55);white-space:nowrap}
-.legs{position:absolute;left:50%;bottom:0;width:190px;height:150px;transform:translateX(-50%);background:linear-gradient(72deg,transparent 48.6%,rgba(255,217,138,.85) 49%,rgba(255,217,138,.85) 51%,transparent 51.4%),linear-gradient(-72deg,transparent 48.6%,rgba(255,217,138,.85) 49%,rgba(255,217,138,.85) 51%,transparent 51.4%)}
-.final-photo{margin-top:26px}
-.big-wish{font-size:44px;text-align:center;line-height:1.24;margin-top:30px;text-shadow:0 6px 34px rgba(255,77,132,.55)}
-.date{text-align:center;margin-top:20px;color:var(--gold);font-family:Georgia,serif;font-size:22px;letter-spacing:.3em}
-#musicBar{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:8;display:none;align-items:center;gap:12px;max-width:520px;margin:0 auto;padding:10px 14px 10px 10px;border-radius:999px;background:rgba(38,13,58,.88);border:1px solid rgba(255,143,184,.45);backdrop-filter:blur(12px);box-shadow:0 18px 44px rgba(0,0,0,.5)}
-#musicBar.show{display:flex}
-#musicBar img{width:46px;height:46px;border-radius:50%;object-fit:cover;animation:spin 9s linear infinite;animation-play-state:paused}
-#musicBar.playing img{animation-play-state:running}
-#musicBar .meta{flex:1;min-width:0}
-#musicBar .meta b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#musicBar .meta span{font-size:12px;color:var(--muted)}
-#barBtn{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--deep));color:#fff;font-size:19px;box-shadow:0 8px 24px rgba(255,77,132,.55)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#141b3d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
+#game{position:fixed;inset:0}
+canvas{display:block}
+#header{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:10;text-align:center;background:rgba(16,20,52,.72);border:1px solid rgba(255,143,184,.4);border-radius:18px;padding:9px 22px 11px;backdrop-filter:blur(8px);max-width:92vw;pointer-events:none}
+#header .small{font-size:10.5px;letter-spacing:.32em;color:#ff8fb8;text-transform:uppercase;font-weight:700}
+#header .big{font-family:Georgia,serif;font-size:19px;margin-top:2px;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:196px;transform:translateX(-50%) translateY(14px);z-index:11;background:rgba(10,10,26,.86);border:1px solid rgba(255,255,255,.22);padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transition:.35s;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#contextBtn{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:11;display:none;padding:15px 32px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff4d84,#c9184a);color:#fff;font-size:16.5px;font-weight:800;box-shadow:0 12px 34px rgba(255,77,132,.55);cursor:pointer;animation:pulse 1.8s ease-in-out infinite;white-space:nowrap}
+@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
+#joy{position:fixed;left:22px;bottom:calc(26px + env(safe-area-inset-bottom));z-index:10;width:128px;height:128px;border-radius:50%;border:2.5px solid rgba(255,255,255,.55);background:rgba(16,20,52,.34);backdrop-filter:blur(4px);touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 8px 22px rgba(0,0,0,.45)}
+#actions{position:fixed;right:18px;bottom:calc(26px + env(safe-area-inset-bottom));z-index:10;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#actions button{padding:13px 17px;border:1px solid rgba(255,255,255,.24);border-radius:16px;background:rgba(16,20,52,.82);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
+#actions button.on{background:linear-gradient(135deg,#ff4d84,#c9184a);border-color:transparent}
+.overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,8,34,.62);backdrop-filter:blur(5px)}
+.overlay.show{display:flex}
+.panel{width:100%;max-width:460px;max-height:88svh;overflow-y:auto;border-radius:28px;padding:28px 24px;background:linear-gradient(170deg,#fffaf0,#ffeef4);color:#5c2440;box-shadow:0 30px 70px rgba(0,0,0,.55);position:relative;scrollbar-width:none}
+.panel::-webkit-scrollbar{display:none}
+.panel .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(201,24,74,.12);color:#a4133c;font-size:19px;cursor:pointer}
+.seal{width:70px;height:70px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:31px;color:#fff;background:radial-gradient(circle at 36% 32%,#ff8fb8,#c9184a);box-shadow:0 12px 30px rgba(201,24,74,.45)}
+.panel h2{font-family:Georgia,serif;text-align:center;color:#a4133c;font-size:27px;margin:16px 0 12px}
+.panel p{line-height:1.8;font-size:16px}
+.panel .sign{margin-top:18px;font-family:Georgia,serif;font-size:19px;color:#a4133c}
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.gallery-grid figure{border:4px solid #fff;border-radius:14px;overflow:hidden;box-shadow:0 12px 28px rgba(92,36,64,.3);background:#fff}
+.gallery-grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.gallery-grid figcaption{font-family:Georgia,serif;font-size:13.5px;text-align:center;padding:9px 6px;color:#7a1038;line-height:1.4}
+.gallery-grid figure:first-child{grid-column:1/-1}
+.gallery-grid figure:first-child img{aspect-ratio:1.5}
+.returnBtn{display:block;margin:22px auto 2px;padding:14px 30px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff4d84,#c9184a);color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(255,77,132,.45)}
+#finalOverlay{background:transparent;pointer-events:none;flex-direction:column;text-align:center}
+#finalOverlay h1{font-size:52px;line-height:1.1;text-shadow:0 8px 40px rgba(0,0,0,.7);letter-spacing:.02em}
+#finalOverlay .name{font-family:Georgia,serif;font-style:italic;font-size:44px;color:#ff8fb8;text-shadow:0 0 34px rgba(255,77,132,.95);margin-top:8px}
+#finalOverlay p{margin-top:16px;color:#ffe3ee;font-size:16px;line-height:1.65;text-shadow:0 3px 16px rgba(0,0,0,.8)}
+#finalOverlay .returnBtn{pointer-events:auto;margin-top:30px}
+#loading{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(180deg,#141b3d,#33104d 60%,#571845);text-align:center;padding:24px;transition:opacity .6s}
+#loading.hide{opacity:0;pointer-events:none}
+#loading .arch{padding:10px 26px;border:2px solid rgba(255,217,138,.9);border-bottom:0;border-radius:999px 999px 0 0;color:#ffd98a;letter-spacing:.3em;font-size:11px;text-transform:uppercase}
+#loading h1{font-family:Georgia,serif;font-size:42px;line-height:1.15}
+#loading h1 span{color:#ff8fb8}
+#loading p{color:#ffc9da;line-height:1.65}
+#startBtn{margin-top:8px;padding:16px 38px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff4d84,#c9184a);color:#fff;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 14px 38px rgba(255,77,132,.55);animation:pulse2 1.8s ease-in-out infinite}
+@keyframes pulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+#startBtn:disabled{opacity:.55;animation:none}
 </style>
 </head>
 <body>
-<div class="sky"></div><div class="moon"></div><div id="petals"></div>
-<canvas id="fw"></canvas><div class="hearts-pop" id="heartsPop"></div>
+<div id="game"></div>
 
-<section class="screen active" id="welcome">
-  <div class="hero">
-    <img class="bg" src="assets/main.jpg" alt="Manish aur Shivani" fetchpriority="high">
-    <div class="shade"></div>
-    <div class="content">
-      <span class="arch">Welcome to our island</span>
-      <h1>Manish <span class="heart">♥</span> Shivani</h1>
-      <p>Shivani, aaj raat ye chhota sa island sirf tumhare liye sajaya hai.<br>Har kone me kuch chhupa hai — bas tap karke ghumo.</p>
-      <div class="count">2026 &nbsp;♥&nbsp; 2027</div>
-      <button class="btn" onclick="enterIsland()">Island me chalo ♥</button>
-    </div>
-  </div>
-</section>
+<div id="header"><div class="small" id="headSmall">Welcome to our island</div><div class="big" id="headBig">Manish ♥ Shivani</div></div>
+<div id="toast"></div>
+<button id="contextBtn"></button>
 
-<section class="screen" id="island">
-  <div class="inner">
-    <div class="head">
-      <div class="kicker">Humara Island</div>
-      <h2 class="title">Kahan chalein,<br>meri jaan?</h2>
-      <p class="sub">Jis jagah par tap karogi, wahi page khul jayega.<br>Paachon jagah ghum lo, phir last surprise milega.</p>
-      <div class="progress" id="progress"><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span></div>
-    </div>
-    <div class="map">
-      <span class="palm" style="left:6%;top:8%">🌴</span>
-      <span class="palm" style="right:5%;top:12%">🌴</span>
-      <span class="palm" style="left:9%;bottom:7%">🌴</span>
-      <span class="palm" style="right:8%;bottom:9%">🌴</span>
-      <div class="big-heart">♥</div>
-      <button class="spot" data-spot="gallery" style="left:24%;top:24%" onclick="go('gallery')"><span class="pin">📸</span><span class="lbl">Love Gallery</span></button>
-      <button class="spot" data-spot="bonfire" style="left:77%;top:27%" onclick="go('bonfire')"><span class="pin">🔥</span><span class="lbl">Bonfire</span></button>
-      <button class="spot" data-spot="letter" style="left:20%;top:72%" onclick="go('letter')"><span class="pin">💌</span><span class="lbl">Love Letter</span></button>
-      <button class="spot" data-spot="dance" style="left:80%;top:73%" onclick="go('dance')"><span class="pin">💃</span><span class="lbl">Dance</span></button>
-      <button class="spot" data-spot="ferris" style="left:50%;top:86%" onclick="go('ferris')"><span class="pin">🎡</span><span class="lbl">Ferris Wheel</span></button>
-    </div>
-    <p class="hint" id="islandHint">Pehle Love Gallery se shuru karo, humari photos wahan tumhara intezaar kar rahi hain.</p>
-    <button class="btn" id="finalBtn" onclick="go('final')">Last surprise kholo ♥</button>
-  </div>
-</section>
-
-<section class="screen" id="gallery">
-  <div class="inner">
-    <button class="back" onclick="go('island')">← Island</button>
-    <div class="head">
-      <div class="kicker">The Love Gallery</div>
-      <h2 class="title">Hum, har photo me</h2>
-      <p class="sub">Ye pal mere liye sabse khaas hain, kyunki har pal me tum ho.</p>
-    </div>
-    <div class="card">
-      <div class="photo"><img id="galImg" src="assets/photo3.jpg" alt="Manish aur Shivani"></div>
-      <div class="caption" id="galCap">Tumhari baahon me hi mera ghar hai.</div>
-      <div class="dots" id="galDots"></div>
-      <div class="navrow">
-        <button onclick="galMove(-1)">← Peeche</button>
-        <button class="primary" onclick="galMove(1)">Agli photo →</button>
-      </div>
-    </div>
-    <div class="duo">
-      <div><div class="photo"><img src="assets/manish.jpg" alt="Manish" loading="lazy"></div><h3>Manish</h3><p>Jo har din bas tumhe khush dekhna chahta hai.</p></div>
-      <div><div class="photo"><img src="assets/shivani.jpg" alt="Shivani" loading="lazy"></div><h3>Shivani</h3><p>Jiski ek muskurahat se mera din ban jata hai.</p></div>
-    </div>
-    <div class="mid-heart">♥</div>
-    <button class="btn" onclick="go('bonfire')">Ab bonfire ke paas chalo →</button>
-  </div>
-</section>
-
-<section class="screen" id="bonfire">
-  <div class="inner">
-    <button class="back" onclick="go('island')">← Island</button>
-    <div class="head">
-      <div class="kicker">Bonfire ke paas</div>
-      <h2 class="title">Humara gaana</h2>
-      <p class="sub">Aag ki garmi, taaron bhara aasmaan, aur ye gaana — bas tum aur main.</p>
-    </div>
-    <div class="card">
-      <div class="fire"><div class="flame f2"></div><div class="flame"></div><div class="flame f3"></div><div class="logs">🪵🪵</div></div>
-      <div class="cover"><img src="assets/cover.jpg" alt="Humsafar cover" loading="lazy"></div>
-      <div class="lyrics">“Dheere dheere tu mere lafzon mein aaya re,<br>tujhko hi tujhko kaise main mein laaya re...”<br>Rahon pe teri main jaaun bikhar,<br>agar saath mere tu hai humsafar.</div>
-      <div class="eq" id="eq"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <button class="btn" id="songBtn" onclick="toggleSong()">▶ &nbsp;Gaana chalao</button>
-    </div>
-    <button class="btn" onclick="go('letter')">Ab tumhare naam ka letter →</button>
-  </div>
-</section>
-
-<section class="screen" id="letter">
-  <div class="inner">
-    <button class="back" onclick="go('island')">← Island</button>
-    <div class="head">
-      <div class="kicker">2027 Wish Ceremony</div>
-      <h2 class="title">Ek letter,<br>tumhare naam</h2>
-      <p class="sub">Seal par tap karo, letter khul jayega.</p>
-    </div>
-    <div class="envelope" id="envelope" onclick="openLetter()">
-      <div class="seal">♥</div>
-      <h3>For Shivani</h3>
-      <p>Sirf tumhare liye, meri jaan</p>
-    </div>
-    <div class="letter" id="letterBody">
-      <div class="dear">Meri pyaari Shivani,</div>
-      <p>Happy New Year, my love. 2027 humare liye sirf ek naya saal nahi hai — ye wo saal hai jisme hum sach me ek ho jayenge. 27 February ko jab tum dulhan banke saamne aaogi, wo pal meri zindagi ka sabse khoobsurat pal hoga.</p>
-      <p style="margin-top:14px">Main waada karta hu, har mushkil me tumhara haath kabhi nahi chhodunga. Tumhari khushi meri khushi hogi, aur tumhare aansu kabhi akele nahi girenge.</p>
-      <p style="margin-top:14px">Bas aise hi mere saath rehna, hamesha. Baaki zindagi main sambhal lunga.</p>
-      <div class="sign">— Sirf tumhara, Manish ♥</div>
-    </div>
-    <button class="btn" onclick="go('dance')">Ab mere saath dance karo →</button>
-  </div>
-</section>
-
-<section class="screen" id="dance">
-  <div class="inner">
-    <button class="back" onclick="go('island')">← Island</button>
-    <div class="head">
-      <div class="kicker">Dance With Me</div>
-      <h2 class="title">Aaj raat, sirf hum</h2>
-      <p class="sub">Button dabao, aasmaan me fireworks honge aur hum dance karenge.</p>
-    </div>
-    <div class="card">
-      <div class="photo dance-photo"><img src="assets/photo3.jpg" alt="Manish aur Shivani dance" loading="lazy"></div>
-      <div class="caption">Tumhaari baahon me har raat,<br>ek nayi kahani hai.</div>
-      <div class="navrow">
-        <button class="primary" onclick="fireworks()">🎆 Fireworks</button>
-        <button onclick="hug()">🤗 Hug bhejo</button>
-      </div>
-    </div>
-    <button class="btn" onclick="go('ferris')">Ab Ferris Wheel par chalo →</button>
-  </div>
-</section>
-
-<section class="screen" id="ferris">
-  <div class="inner">
-    <button class="back" onclick="go('island')">← Island</button>
-    <div class="head">
-      <div class="kicker">Sky Swing</div>
-      <h2 class="title">Ferris Wheel</h2>
-      <p class="sub">Upar se poora island dikhta hai — aur mere saath baithi tum, sabse khoobsurat nazara.</p>
-    </div>
-    <div class="wheel-wrap">
-      <div class="legs"></div>
-      <div class="wheel" id="wheel"></div>
-      <div class="hub">Manish ♥ Shivani</div>
-    </div>
-    <p class="caption">Har chakkar me bas ek hi dua —<br>ye saath kabhi na chhoote.</p>
-    <button class="btn" onclick="hug()">🤗 Ek hug aur</button>
-    <button class="btn" onclick="go('island')">Island par wapas chalo</button>
-  </div>
-</section>
-
-<section class="screen" id="final">
-  <div class="inner">
-    <button class="back" onclick="go('island')">← Island</button>
-    <div class="head">
-      <div class="kicker">A little spark, a sky full of love</div>
-      <div class="photo final-photo"><img src="assets/main.jpg" alt="Manish aur Shivani" loading="lazy"></div>
-      <h2 class="big-wish serif">Happy New Year,<br>My Love Shivani ♥</h2>
-      <p class="sub" style="margin-top:16px">2027 me humari kahani ka sabse khoobsurat chapter shuru hoga. Just you, me, and this moment — hamesha ke liye.</p>
-      <div class="date">27 · 02 · 2027</div>
-      <button class="btn" onclick="fireworks();hug()">🎆 Phir se fireworks</button>
-    </div>
-  </div>
-</section>
-
-<div id="musicBar">
-  <img src="assets/cover.jpg" alt="">
-  <div class="meta"><b>Humsafar</b><span>Manish ♥ Shivani</span></div>
-  <button id="barBtn" onclick="toggleSong()" aria-label="Gaana chalao ya roko">▶</button>
+<div id="joy"><div id="knob"></div></div>
+<div id="actions">
+  <button id="btnHug">Hug</button>
+  <button id="btnDance">Dance</button>
+  <button id="btnSit">Sit</button>
+  <button id="btnRun">Run</button>
 </div>
-<audio id="song" src="assets/humsafar.mp3" loop preload="none"></audio>
 
+<div class="overlay" id="letterOverlay">
+  <div class="panel">
+    <button class="x" onclick="closeOverlay('letterOverlay')">×</button>
+    <div class="seal">♥</div>
+    <h2>Happy New Year, My Love!</h2>
+    <p>Meri pyaari Shivani, 2027 humare liye sirf ek naya saal nahi hai — ye wo saal hai jisme hum sach me ek ho jayenge. 27 February ko jab tum dulhan banke saamne aaogi, wo pal meri zindagi ka sabse khoobsurat pal hoga.</p>
+    <p style="margin-top:13px">Main waada karta hu, har mushkil me tumhara haath kabhi nahi chhodunga. Tumhari khushi meri khushi hogi, aur tumhare aansu kabhi akele nahi girenge. Bas aise hi mere saath rehna, hamesha. Baaki zindagi main sambhal lunga.</p>
+    <div class="sign">— Sirf tumhara, Manish ♥</div>
+    <button class="returnBtn" onclick="closeOverlay('letterOverlay')">Return to island</button>
+  </div>
+</div>
+
+<div class="overlay" id="galleryOverlay">
+  <div class="panel">
+    <button class="x" onclick="closeOverlay('galleryOverlay')">×</button>
+    <h2 style="margin-top:4px">Our Gallery ♥</h2>
+    <div class="gallery-grid">
+      <figure><img src="assets/photo3.jpg" alt=""><figcaption>Tumhari baahon me hi mera ghar hai.</figcaption></figure>
+      <figure><img src="assets/photo1.jpg" alt=""><figcaption>Tum saath ho to har jagah jannat hai.</figcaption></figure>
+      <figure><img src="assets/photo2.jpg" alt=""><figcaption>Ye muskurahat hi meri daulat hai.</figcaption></figure>
+      <figure><img src="assets/photo4.jpg" alt=""><figcaption>Har photo me ek kahani, har kahani me tum.</figcaption></figure>
+      <figure><img src="assets/photo5.jpg" alt=""><figcaption>Sabke beech bhi nazar sirf tum par.</figcaption></figure>
+      <figure><img src="assets/main.jpg" alt=""><figcaption>2027, hum aa rahe hain.</figcaption></figure>
+    </div>
+    <button class="returnBtn" onclick="closeOverlay('galleryOverlay')">Return to island</button>
+  </div>
+</div>
+
+<div class="overlay" id="finalOverlay">
+  <h1>HAPPY<br>NEW YEAR</h1>
+  <div class="name">Shivani ♥</div>
+  <p>Just you, me, and this moment — hamesha ke liye.<br>27 · 02 · 2027</p>
+  <button class="returnBtn" onclick="closeFinal()">Return to island</button>
+</div>
+
+<div id="loading">
+  <span class="arch">Welcome to our island</span>
+  <h1>Manish <span>♥</span> Shivani</h1>
+  <p>Shivani, aaj raat ye 3D island sirf tumhare liye sajaya hai.<br>Joystick se hum dono ko ghumao, har jagah kuch chhupa hai.</p>
+  <button id="startBtn" disabled>Island ban raha hai...</button>
+</div>
+
+<audio id="song" src="assets/humsafar.mp3" loop preload="none"></audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-var visited={}, spots=['gallery','bonfire','letter','dance','ferris'];
-function go(id){
-  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
-  var el=document.getElementById(id); el.classList.add('active'); el.scrollTop=0;
-  if(spots.indexOf(id)>-1 && !visited[id]){
-    visited[id]=true;
-    var spot=document.querySelector('.spot[data-spot="'+id+'"]');
-    if(spot) spot.classList.add('done');
-    var done=Object.keys(visited).length;
-    document.querySelectorAll('#progress span').forEach(function(h,i){h.classList.toggle('done',i<done)});
-    if(done===spots.length){
-      document.getElementById('finalBtn').classList.add('show');
-      document.getElementById('islandHint').textContent='Paachon jagah ghum li, meri jaan. Ab last surprise tumhara intezaar kar raha hai.';
-    }else{
-      document.getElementById('islandHint').textContent=done+' jagah ho gayi, '+(spots.length-done)+' aur bachi hain. Dil wale nishan bharte jayenge.';
-    }
-  }
-  if(id==='final') setTimeout(function(){fireworks();hug()},450);
+(function(){
+"use strict";
+var scene,camera,renderer,clock;
+var couple,boy,girl,boyParts,girlParts;
+var joyVec={x:0,y:0},keys={},running=false,state='walk',stateTime=0;
+var heading=Math.PI,speedNow=0,walkPhase=0;
+var zones=[],currentZone=null,visited={};
+var ferrisWheel,gondolas=[],boat,flames=[],fireworks=[],hearts=[];
+var mode='walk'; // walk | cruise | swing
+var cruiseT=0,swingAngle=0;
+var song=document.getElementById('song'),songPlaying=false;
+
+var MAT={
+ sand:new THREE.MeshLambertMaterial({color:0xf2c9b8}),
+ grass:new THREE.MeshLambertMaterial({color:0x3f9e63}),
+ path:new THREE.MeshLambertMaterial({color:0xffd9e8}),
+ water:new THREE.MeshLambertMaterial({color:0x1fb6c9}),
+ trunk:new THREE.MeshLambertMaterial({color:0x8a5a3b}),
+ leaf:new THREE.MeshLambertMaterial({color:0x1f9e8a}),
+ bush:new THREE.MeshLambertMaterial({color:0x2e8b6e}),
+ wood:new THREE.MeshLambertMaterial({color:0x9c6644}),
+ darkWood:new THREE.MeshLambertMaterial({color:0x6f4518}),
+ white:new THREE.MeshLambertMaterial({color:0xffffff}),
+ gold:new THREE.MeshBasicMaterial({color:0xffd98a}),
+ pink:new THREE.MeshLambertMaterial({color:0xff8fb8}),
+ rose:new THREE.MeshLambertMaterial({color:0xff4d84}),
+ purple:new THREE.MeshLambertMaterial({color:0x9d6bff}),
+ cream:new THREE.MeshLambertMaterial({color:0xfff3e0})
+};
+function mesh(geo,mat,x,y,z){var m=new THREE.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);return m}
+function box(w,h,d,mat,x,y,z){return mesh(new THREE.BoxGeometry(w,h,d),mat,x,y,z)}
+function sph(r,mat,x,y,z){return mesh(new THREE.SphereGeometry(r,18,14),mat,x,y,z)}
+function cyl(rt,rb,h,mat,x,y,z){return mesh(new THREE.CylinderGeometry(rt,rb,h,14),mat,x,y,z)}
+function textSprite(text,opts){
+ opts=opts||{};
+ var c=document.createElement('canvas');c.width=1024;c.height=256;
+ var g=c.getContext('2d');
+ if(opts.bg){g.fillStyle=opts.bg;roundRect(g,26,46,972,164,80);g.fill();
+  g.strokeStyle=opts.border||'#ffd98a';g.lineWidth=7;roundRect(g,26,46,972,164,80);g.stroke();}
+ g.textAlign='center';g.textBaseline='middle';
+ g.font=(opts.italic?'italic ':'')+(opts.weight||'700')+' '+(opts.size||96)+'px Georgia,serif';
+ g.shadowColor=opts.glow||'rgba(255,77,132,.9)';g.shadowBlur=opts.glowBlur==null?26:opts.glowBlur;
+ g.fillStyle=opts.color||'#ffffff';
+ g.fillText(text,512,132);
+ var tex=new THREE.CanvasTexture(c);
+ var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
+ var w=opts.width||8;sp.scale.set(w,w/4,1);
+ return sp;
 }
-function enterIsland(){ playSong(); go('island'); }
-var photos=[
- {src:'assets/photo3.jpg',cap:'Tumhari baahon me hi mera ghar hai.'},
- {src:'assets/photo1.jpg',cap:'Tum saath ho to har jagah jannat hai.'},
- {src:'assets/photo2.jpg',cap:'Ye muskurahat hi meri sabse badi daulat hai.'},
- {src:'assets/photo4.jpg',cap:'Har photo me ek kahani, har kahani me tum.'},
- {src:'assets/photo5.jpg',cap:'Sabke beech bhi meri nazar sirf tum par.'}
-];
-var gi=0, dotsEl=document.getElementById('galDots');
-photos.forEach(function(_,i){var d=document.createElement('span');if(i===0)d.className='on';dotsEl.appendChild(d)});
-function galMove(dir){
-  gi=(gi+dir+photos.length)%photos.length;
-  var img=document.getElementById('galImg');
-  img.style.transition='opacity .25s'; img.style.opacity=0;
-  setTimeout(function(){img.src=photos[gi].src;img.onload=function(){img.style.opacity=1};setTimeout(function(){img.style.opacity=1},350)},180);
-  document.getElementById('galCap').textContent=photos[gi].cap;
-  dotsEl.querySelectorAll('span').forEach(function(d,i){d.classList.toggle('on',i===gi)});
+function roundRect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function photoTexture(src){var t=new THREE.TextureLoader().load(src);t.encoding=THREE.sRGBEncoding;return t}
+
+function init(){
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x1b2452);
+ scene.fog=new THREE.Fog(0x1b2452,55,130);
+ camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,300);
+ renderer=new THREE.WebGLRenderer({antialias:true});
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.shadowMap.enabled=false;
+ document.getElementById('game').appendChild(renderer.domElement);
+ clock=new THREE.Clock();
+
+ scene.add(new THREE.HemisphereLight(0xbfd4ff,0x4a2c5a,.95));
+ var moonLight=new THREE.DirectionalLight(0xfff2cf,.75);
+ moonLight.position.set(18,34,12);scene.add(moonLight);
+ var warm=new THREE.PointLight(0xffb36b,.9,42);warm.position.set(0,7,4);scene.add(warm);
+
+ buildSky();buildIsland();buildEntrance();buildGallery();buildBonfire();
+ buildLetterSpot();buildDanceFloor();buildFerris();buildHugSpot();buildCruise();
+ couple=new THREE.Group();
+ boy=makeBoy();girl=makeGirl();
+ boy.position.set(-.62,0,0);girl.position.set(.62,0,0);
+ couple.add(boy);couple.add(girl);
+ couple.position.set(0,0,24);couple.rotation.y=Math.PI;
+ scene.add(couple);
+
+ addEventListener('resize',function(){
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+ });
+ setupControls();
+ var btn=document.getElementById('startBtn');
+ btn.disabled=false;btn.textContent='Island me chalo ♥';
+ btn.onclick=function(){
+  document.getElementById('loading').classList.add('hide');
+  playSong();
+  toast('Joystick se hum dono ko ghumao ♥');
+ };
+ animate();
 }
-function openLetter(){
-  document.getElementById('envelope').style.display='none';
-  document.getElementById('letterBody').classList.add('open');
-  hug();
+
+function buildSky(){
+ var starGeo=new THREE.BufferGeometry(),pos=[];
+ for(var i=0;i<700;i++){
+  var a=Math.random()*Math.PI*2,e=Math.random()*Math.PI*.48+.08,r=120;
+  pos.push(Math.cos(a)*Math.cos(e)*r,Math.sin(e)*r,Math.sin(a)*Math.cos(e)*r);
+ }
+ starGeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffffff,size:1.15,sizeAttenuation:false})));
+ var moon=sph(5,new THREE.MeshBasicMaterial({color:0xfff6d8}),-26,34,-72);scene.add(moon);
+ var glow=sph(7.4,new THREE.MeshBasicMaterial({color:0xffedb5,transparent:true,opacity:.22}),-26,34,-73);scene.add(glow);
 }
-var song=document.getElementById('song');
-function syncSongUI(){
-  var playing=!song.paused;
-  document.getElementById('songBtn').innerHTML=playing?'⏸ &nbsp;Gaana roko':'▶ &nbsp;Gaana chalao';
-  document.getElementById('barBtn').textContent=playing?'⏸':'▶';
-  document.getElementById('eq').classList.toggle('playing',playing);
-  document.getElementById('musicBar').classList.toggle('playing',playing);
+
+function palm(x,z,s,lean){
+ var g=new THREE.Group();
+ var trunk=cyl(.22,.34,5.4,MAT.trunk,0,2.7,0);trunk.rotation.z=lean||0;g.add(trunk);
+ var topX=Math.sin(lean||0)*-5.2;
+ for(var i=0;i<7;i++){
+  var leaf=mesh(new THREE.ConeGeometry(.55,4.4,6),MAT.leaf,topX,5.6,0);
+  var a=i/7*Math.PI*2;
+  leaf.position.x=topX+Math.cos(a)*1.7;leaf.position.z=Math.sin(a)*1.7;leaf.position.y=5.75;
+  leaf.rotation.z=Math.cos(a)*1.85;leaf.rotation.x=-Math.sin(a)*1.85;
+  g.add(leaf);
+ }
+ g.add(sph(.34,MAT.darkWood,topX+.3,5.25,.2));
+ g.add(sph(.3,MAT.darkWood,topX-.32,5.2,-.15));
+ g.position.set(x,0,z);g.scale.setScalar(s||1);
+ scene.add(g);return g;
+}
+function lantern(x,z){
+ var g=new THREE.Group();
+ g.add(cyl(.09,.11,2.5,MAT.darkWood,0,1.25,0));
+ var lamp=box(.62,.78,.62,new THREE.MeshBasicMaterial({color:0xffd98a}),0,2.75,0);g.add(lamp);
+ g.add(box(.78,.14,.78,MAT.darkWood,0,3.2,0));
+ g.position.set(x,0,z);scene.add(g);
+}
+function stringLights(a,b,sag){
+ var pts=[];
+ for(var i=0;i<=22;i++){
+  var t=i/22;
+  pts.push(new THREE.Vector3(
+   a.x+(b.x-a.x)*t,
+   a.y+(b.y-a.y)*t-Math.sin(t*Math.PI)*(sag||1.1),
+   a.z+(b.z-a.z)*t));
+ }
+ var line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+  new THREE.LineBasicMaterial({color:0x5a4632}));
+ scene.add(line);
+ var cols=[0xffd98a,0xff8fb8,0xffffff,0xffb36b];
+ for(var j=1;j<22;j+=2){
+  scene.add(sph(.17,new THREE.MeshBasicMaterial({color:cols[j%4]}),pts[j].x,pts[j].y-.22,pts[j].z));
+ }
+}
+function bush(x,z,s){
+ var g=new THREE.Group();
+ g.add(sph(1.05,MAT.bush,0,.72,0));
+ g.add(sph(.78,MAT.grass,.82,.55,.28));
+ g.add(sph(.68,MAT.bush,-.8,.5,-.2));
+ for(var i=0;i<6;i++)g.add(sph(.13,MAT.pink,(Math.random()-.5)*1.7,.9+Math.random()*.5,(Math.random()-.5)*1.2));
+ g.position.set(x,0,z);g.scale.setScalar(s||1);scene.add(g);
+}
+
+function buildIsland(){
+ var water=mesh(new THREE.CircleGeometry(120,48),MAT.water,0,-.32,0);
+ water.rotation.x=-Math.PI/2;scene.add(water);
+ var sand=cyl(35,37,1.1,MAT.sand,0,-.55,0);scene.add(sand);
+ var grass=cyl(29.5,30.5,.5,MAT.grass,0,-.12,0);scene.add(grass);
+ // pink paths
+ var pathPts=[[0,25],[0,17],[0,9],[-6,2],[-13,-4],[-17,-10],[7,1],[13,-5],[16,-9],[10,7],[18,8],[-9,8],[-17,10],[0,-8],[0,-17],[0,-23]];
+ pathPts.forEach(function(p){
+  var d=mesh(new THREE.CircleGeometry(2.15,20),MAT.path,p[0],.16,p[1]);
+  d.rotation.x=-Math.PI/2;scene.add(d);
+ });
+ var palmSpots=[[-27,16,1.15,.14],[27,15,1.05,-.12],[-29,-3,1.2,.1],[29,-4,1.1,-.14],[-14,-24,1,.08],[14,-24,1.12,-.08],[-24,25,.95,.16],[24,25,1,-.15],[8,29,.9,.1],[-8,29,.95,-.1]];
+ palmSpots.forEach(function(p){palm(p[0],p[1],p[2],p[3])});
+ [[-25,7],[25,3],[-11,20],[11,19],[-26,-17],[26,-16],[5,-27],[-5,13],[14,14],[-15,-1]].forEach(function(p){bush(p[0],p[1],1+Math.random()*.5)});
+ [[-3.4,21],[3.4,21],[-3.4,13],[3.4,13],[-3.4,5],[3.4,5]].forEach(function(p){lantern(p[0],p[1])});
+ stringLights(new THREE.Vector3(-9,6.4,18),new THREE.Vector3(9,6.4,18),1.5);
+ stringLights(new THREE.Vector3(-13,6.2,2),new THREE.Vector3(13,6.2,2),1.7);
+ stringLights(new THREE.Vector3(-10,6.4,-14),new THREE.Vector3(10,6.4,-14),1.5);
+ // dock pier to cruise
+ for(var i=0;i<9;i++)scene.add(box(4.6,.34,1.55,MAT.wood,0,.12,34.5+i*1.62));
+ lantern(-2.9,37);lantern(2.9,37);lantern(-2.9,43);lantern(2.9,43);
+}
+
+function buildEntrance(){
+ var g=new THREE.Group();
+ g.add(cyl(.3,.36,7.4,MAT.darkWood,-4.6,3.7,0));
+ g.add(cyl(.3,.36,7.4,MAT.darkWood,4.6,3.7,0));
+ var cols=[0xff8fb8,0xffb36b,0xffffff,0xc77dff,0xff4d84];
+ for(var i=0;i<=16;i++){
+  var t=i/16,a=Math.PI*(1-t);
+  g.add(sph(.52,new THREE.MeshLambertMaterial({color:cols[i%5]}),
+   Math.cos(a)*4.6,7.2+Math.sin(a)*1.9,0));
+ }
+ var sign=textSprite('Welcome',{size:74,color:'#ffd98a',width:5.4,italic:true,glow:'rgba(255,183,3,.95)'});
+ sign.position.set(0,7.55,.4);g.add(sign);
+ var names=textSprite('Manish & Shivani',{size:104,color:'#fff3e0',width:10.5,bg:'rgba(74,44,26,.92)',border:'#ffd98a',glow:'rgba(255,217,138,.8)'});
+ names.position.set(0,5.9,.4);g.add(names);
+ var heart=textSprite('♥',{size:120,color:'#ff8fb8',width:1.7});
+ heart.position.set(0,8.9,.4);g.add(heart);
+ g.position.set(0,0,25.5);scene.add(g);
+ zones.push({id:'entrance',x:0,z:22,r:6.5,small:'Welcome to our island',big:'Manish ♥ Shivani',
+  btn:'Cruise par chalo 🚢',action:function(){goToCruise()}});
+}
+
+function buildGallery(){
+ var g=new THREE.Group();
+ g.add(box(11,6.4,7,MAT.wood,0,3.2,0));
+ var roof=mesh(new THREE.ConeGeometry(8.4,3.2,4),MAT.darkWood,0,8,0);
+ roof.rotation.y=Math.PI/4;roof.scale.z=.72;g.add(roof);
+ g.add(box(2.4,4.2,.3,MAT.darkWood,0,2.1,3.62));
+ var heart=textSprite('♥',{size:130,color:'#ff4d84',width:2.2,glow:'rgba(255,77,132,1)',glowBlur:42});
+ heart.position.set(0,5.35,3.9);g.add(heart);
+ var sign=textSprite('THE LOVE GALLERY',{size:82,color:'#ffd98a',width:10,glow:'rgba(255,183,3,.9)'});
+ sign.position.set(0,6.9,3.9);g.add(sign);
+ [-3.6,3.6].forEach(function(x){
+  g.add(box(2.1,2.1,.22,new THREE.MeshBasicMaterial({color:0xffe9a8}),x,3.5,3.58));
+  g.add(box(2.5,.4,.7,MAT.darkWood,x,2.25,3.75));
+  for(var i=0;i<5;i++)g.add(sph(.2,MAT.rose,x-.8+i*.4,2.58,3.85));
+ });
+ g.position.set(-18,0,-13);g.rotation.y=.5;scene.add(g);
+ // outdoor photo boards
+ var boardPhotos=['assets/photo3.jpg','assets/photo1.jpg','assets/photo2.jpg'];
+ boardPhotos.forEach(function(src,i){
+  var b=new THREE.Group();
+  b.add(box(3.3,3.3,.24,MAT.white,0,2.5,0));
+  var pic=mesh(new THREE.PlaneGeometry(2.9,2.9),
+   new THREE.MeshBasicMaterial({map:photoTexture(src)}),0,2.5,.15);
+  b.add(pic);
+  b.add(cyl(.12,.12,1.1,MAT.darkWood,-1.2,.55,0));
+  b.add(cyl(.12,.12,1.1,MAT.darkWood,1.2,.55,0));
+  b.position.set(-13.5+i*4.4,0,-5.5+i*.7);b.rotation.y=.28-i*.14;
+  scene.add(b);
+ });
+ zones.push({id:'gallery',x:-16.5,z:-7.5,r:7,small:'The Love Gallery',big:'Hum, har photo me',
+  btn:'Gallery kholo 📸',action:function(){showOverlay('galleryOverlay');markVisited('gallery')}});
+}
+
+function buildBonfire(){
+ var g=new THREE.Group();
+ var rug=mesh(new THREE.CircleGeometry(6.4,28),new THREE.MeshLambertMaterial({color:0xffc9da}),0,.2,0);
+ rug.rotation.x=-Math.PI/2;g.add(rug);
+ // TV
+ g.add(box(6.6,4.1,.5,MAT.darkWood,0,3.5,-3.4));
+ var screen=mesh(new THREE.PlaneGeometry(5.9,3.45),
+  new THREE.MeshBasicMaterial({map:photoTexture('assets/cover.jpg')}),0,3.5,-3.1);
+ g.add(screen);
+ g.add(box(.5,1.6,.5,MAT.darkWood,-2.4,.8,-3.4));
+ g.add(box(.5,1.6,.5,MAT.darkWood,2.4,.8,-3.4));
+ var heart=textSprite('♥',{size:120,color:'#ff4d84',width:1.9,glowBlur:40});
+ heart.position.set(0,6.35,-3.2);g.add(heart);
+ var cols=[0x2ec4b6,0xff8fb8,0xffd98a];
+ [-4.3,4.3].forEach(function(x){
+  for(var i=0;i<6;i++)g.add(sph(.48,new THREE.MeshLambertMaterial({color:cols[i%3]}),x+(i%2?.28:-.28),.55+i*.86,-3.3));
+ });
+ g.add(box(.9,1.7,.9,new THREE.MeshLambertMaterial({color:0x22223b}),4.9,.85,-1.6));
+ // bonfire
+ for(var j=0;j<5;j++){
+  var log=cyl(.17,.17,1.9,MAT.darkWood,Math.cos(j*1.26)*.45,.32,Math.sin(j*1.26)*.45);
+  log.rotation.z=Math.PI/2.25;log.rotation.y=j*1.26;g.add(log);
+ }
+ var flameCols=[0xff8500,0xffb703,0xffe45e];
+ for(var k=0;k<3;k++){
+  var f=mesh(new THREE.ConeGeometry(.72-k*.17,1.9-k*.34,10),
+   new THREE.MeshBasicMaterial({color:flameCols[k],transparent:true,opacity:.92}),0,.95+k*.16,0);
+  flames.push(f);g.add(f);
+ }
+ var fireLight=new THREE.PointLight(0xff9e45,1.25,17);fireLight.position.set(0,2,0);g.add(fireLight);
+ // beanbags
+ var beanCols=[0xff8fb8,0xc77dff,0xffb3c9,0x9d6bff];
+ [[-2.7,2.9],[2.7,2.9],[-4.2,.6],[4.2,.6]].forEach(function(p,i){
+  var bean=sph(1.15,new THREE.MeshLambertMaterial({color:beanCols[i]}),p[0],.62,p[1]);
+  bean.scale.y=.62;g.add(bean);
+ });
+ lanternAt(g,-5.6,3.6);lanternAt(g,5.6,3.6);
+ g.position.set(17,0,-10);g.rotation.y=-.42;scene.add(g);
+ zones.push({id:'bonfire',x:15.5,z:-6.5,r:7,small:'Bonfire',big:'Warm hands, warm hearts',
+  btn:'Play Our Song 🎵',action:function(){playSong();toast('♪ Playing Our Song – Bonfire TV');setState('sit',3.2);markVisited('bonfire')}});
+}
+function lanternAt(parent,x,z){
+ var g=new THREE.Group();
+ g.add(cyl(.09,.11,2.5,MAT.darkWood,0,1.25,0));
+ g.add(box(.62,.78,.62,new THREE.MeshBasicMaterial({color:0xffd98a}),0,2.75,0));
+ g.add(box(.78,.14,.78,MAT.darkWood,0,3.2,0));
+ g.position.set(x,0,z);parent.add(g);
+}
+
+function buildLetterSpot(){
+ var g=new THREE.Group();
+ var nums=textSprite('2027',{size:190,color:'#fff3e0',width:13,weight:'800',glow:'rgba(255,217,138,1)',glowBlur:46});
+ nums.position.set(0,3.1,0);g.add(nums);
+ for(var i=0;i<=18;i++){
+  var a=Math.PI*(1-i/18);
+  g.add(sph(.3,new THREE.MeshBasicMaterial({color:0xffd98a}),
+   Math.cos(a)*7.4,1.2+Math.sin(a)*6.1,-.6));
+ }
+ g.add(cyl(.16,.2,2.4,MAT.darkWood,-7.4,1.2,-.6));
+ g.add(cyl(.16,.2,2.4,MAT.darkWood,7.4,1.2,-.6));
+ // envelope box
+ g.add(box(2.5,1.7,.5,MAT.cream,0,1.35,2.6));
+ var seal=cyl(.42,.42,.18,MAT.rose,0,1.35,2.92);seal.rotation.x=Math.PI/2;g.add(seal);
+ g.add(cyl(.13,.13,1.1,MAT.darkWood,0,.55,2.6));
+ g.position.set(21,0,9);g.rotation.y=-.72;scene.add(g);
+ zones.push({id:'letter',x:18.5,z:8,r:6.8,small:'2027 Wish Ceremony',big:'Ek letter, tumhare naam',
+  btn:'Read the Letter ❤️',action:function(){showOverlay('letterOverlay');markVisited('letter')}});
+}
+
+function buildDanceFloor(){
+ var g=new THREE.Group();
+ var cols=[0x7b2ff7,0xffd60a,0x00c2ff,0xff4d84,0x2ec4b6,0xff8500];
+ for(var i=0;i<6;i++)for(var j=0;j<6;j++){
+  g.add(box(1.72,.22,1.72,new THREE.MeshLambertMaterial({color:cols[(i+j)%6]}),
+   -4.3+i*1.72,.24,-4.3+j*1.72));
+ }
+ g.add(box(11.5,6.8,.5,new THREE.MeshLambertMaterial({color:0x1d2450}),0,3.4,-5.6));
+ var neonCols=[0xffd60a,0xff4d84,0x00c2ff,0xff8fb8,0x2ec4b6];
+ for(var k=0;k<9;k++)
+  g.add(box(.24,5.6,.16,new THREE.MeshBasicMaterial({color:neonCols[k%5]}),-4.8+k*1.2,3.1,-5.28));
+ var sign=textSprite('Dance With Me ♡',{size:96,color:'#ffb3c9',width:10.5,italic:true,glow:'rgba(255,77,132,1)',glowBlur:44});
+ sign.position.set(0,6.6,-5.1);g.add(sign);
+ g.position.set(-20,0,11);g.rotation.y=.62;scene.add(g);
+ zones.push({id:'dance',x:-18,z:10,r:7,small:'Dance With Me',big:'Aaj raat, sirf hum',
+  btn:'Dance together 💃',action:function(){setState('dance',5);burstFireworks();markVisited('dance')}});
+}
+
+function buildFerris(){
+ var g=new THREE.Group();
+ var legL=cyl(.24,.3,13,MAT.purple,-4.4,6.2,0);legL.rotation.z=.36;g.add(legL);
+ var legR=cyl(.24,.3,13,MAT.purple,4.4,6.2,0);legR.rotation.z=-.36;g.add(legR);
+ ferrisWheel=new THREE.Group();ferrisWheel.position.set(0,12.4,0);
+ var rim=mesh(new THREE.TorusGeometry(9.6,.3,10,52),new THREE.MeshBasicMaterial({color:0xff8fb8}));
+ ferrisWheel.add(rim);
+ var rim2=mesh(new THREE.TorusGeometry(7.6,.16,8,44),new THREE.MeshBasicMaterial({color:0xffd98a}));
+ ferrisWheel.add(rim2);
+ for(var i=0;i<8;i++){
+  var a=i/8*Math.PI*2;
+  var spoke=cyl(.11,.11,19.2,new THREE.MeshBasicMaterial({color:0x53d8e8}),0,0,0);
+  spoke.rotation.z=a+Math.PI/2;ferrisWheel.add(spoke);
+  var gond=new THREE.Group();
+  var canopy=mesh(new THREE.ConeGeometry(1.75,1.05,8),MAT.purple,0,1.15,0);gond.add(canopy);
+  gond.add(box(2.5,1.5,1.7,MAT.cream,0,-.15,0));
+  var h=textSprite('♥',{size:120,color:'#ff4d84',width:1.15,glowBlur:22});
+  h.position.set(0,-.1,1);gond.add(h);
+  gond.position.set(Math.cos(a)*9.6,Math.sin(a)*9.6,0);
+  gond.userData.angle=a;
+  ferrisWheel.add(gond);gondolas.push(gond);
+ }
+ var hub=sph(1.05,MAT.rose,0,0,0);ferrisWheel.add(hub);
+ var hubText=textSprite('Manish ♥ Shivani',{size:88,color:'#ffffff',width:6.4});
+ hubText.position.set(0,0,1.4);ferrisWheel.add(hubText);
+ for(var j=0;j<28;j++){
+  var b=j/28*Math.PI*2;
+  ferrisWheel.add(sph(.24,new THREE.MeshBasicMaterial({color:j%2?0xffd98a:0xff8fb8}),
+   Math.cos(b)*9.6,Math.sin(b)*9.6,.34));
+ }
+ g.add(ferrisWheel);
+ g.position.set(0,0,-27);scene.add(g);
+ zones.push({id:'ferris',x:0,z:-20,r:6.8,small:'Sky Swing',big:'Upar se poora island',
+  btn:'Swing par baitho 🎡',action:function(){startSwing();markVisited('ferris')}});
+}
+
+function buildHugSpot(){
+ var g=new THREE.Group();
+ for(var i=0;i<44;i++){
+  var t=i/44*Math.PI*2;
+  var x=16*Math.pow(Math.sin(t),3);
+  var y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+  g.add(sph(.2,new THREE.MeshBasicMaterial({color:0xffd98a}),x*.3,.3,-y*.3));
+ }
+ var sign=textSprite('Hug in the heart',{size:86,color:'#ffb3c9',width:8,italic:true});
+ sign.position.set(0,4.6,-3.4);g.add(sign);
+ g.position.set(0,0,3);scene.add(g);
+ zones.push({id:'hug',x:0,z:3,r:5.6,small:'Hug in the heart',big:'Dil ke andar, sirf hum',
+  btn:'Hug karo 🤗',action:function(){setState('hug',3.4);spawnHearts();markVisited('hug')}});
+}
+
+function buildCruise(){
+ boat=new THREE.Group();
+ var hull=box(6.4,1.7,13,new THREE.MeshLambertMaterial({color:0xfff0f3}),0,.9,0);boat.add(hull);
+ var bow=mesh(new THREE.ConeGeometry(3.2,4.6,4),new THREE.MeshLambertMaterial({color:0xffc9da}),0,.9,8.6);
+ bow.rotation.x=Math.PI/2;bow.rotation.y=Math.PI/4;bow.scale.y=.55;boat.add(bow);
+ boat.add(box(5.6,.34,11.6,new THREE.MeshLambertMaterial({color:0xffe3ee}),0,1.9,0));
+ boat.add(box(4.4,2.6,4.6,MAT.cream,0,3.3,-2.6));
+ boat.add(box(4.9,.4,5.1,MAT.rose,0,4.85,-2.6));
+ [-2.75,2.75].forEach(function(x){
+  boat.add(cyl(.07,.07,10.8,MAT.gold,x,3,1.4)).children;
+  var rail=boat.children[boat.children.length-1];rail.rotation.x=Math.PI/2;
+  for(var i=0;i<6;i++)boat.add(cyl(.06,.06,1.25,MAT.gold,x,2.45,-3.4+i*1.95));
+ });
+ var sign=textSprite('Midnight Cruise',{size:88,color:'#ffd98a',width:7.6,italic:true});
+ sign.position.set(0,6.1,-2.6);boat.add(sign);
+ for(var j=0;j<9;j++)boat.add(sph(.2,new THREE.MeshBasicMaterial({color:j%2?0xffd98a:0xff8fb8}),-2.8+j*.7,5.35,-.1));
+ boat.position.set(0,0,47);boat.rotation.y=Math.PI;
+ scene.add(boat);
+ zones.push({id:'cruise',x:0,z:31,r:6,small:'Midnight Cruise · Just for you',big:'Sailing back to the dock…',
+  btn:'BOARD THE CRUISE 🚢',action:function(){goToCruise()}});
+}
+
+function makeCharacter(cfg){
+ var g=new THREE.Group();
+ var skin=new THREE.MeshLambertMaterial({color:cfg.skin});
+ var parts={};
+ // legs
+ function leg(side){
+  var pivot=new THREE.Group();pivot.position.set(.3*side,1.06,0);
+  var l=cyl(.2,.23,1.0,cfg.legMat,0,-.5,0);pivot.add(l);
+  var shoe=box(.42,.24,.72,cfg.shoeMat,0,-1.02,.14);pivot.add(shoe);
+  g.add(pivot);return pivot;
+ }
+ parts.legL=leg(-1);parts.legR=leg(1);
+ // body
+ if(cfg.dress){
+  var skirt=mesh(new THREE.ConeGeometry(1.02,1.55,18),cfg.dressMat,0,1.55,0);g.add(skirt);
+  var torso=cyl(.52,.62,1.05,cfg.topMat,0,2.55,0);g.add(torso);
+ }else{
+  var body=cyl(.58,.68,1.5,cfg.topMat,0,1.95,0);g.add(body);
+  g.add(box(.78,.62,.18,new THREE.MeshLambertMaterial({color:0x9aa3c7}),0,1.72,.58));
+ }
+ // arms
+ function arm(side){
+  var pivot=new THREE.Group();pivot.position.set(.66*side,2.72,0);
+  var a=cyl(.17,.19,1.15,cfg.topMat,0,-.52,0);pivot.add(a);
+  pivot.add(sph(.21,skin,0,-1.16,0));
+  pivot.rotation.z=side*.24;
+  g.add(pivot);return pivot;
+ }
+ parts.armL=arm(-1);parts.armR=arm(1);
+ // head
+ var headG=new THREE.Group();headG.position.set(0,3.62,0);
+ headG.add(sph(.86,skin,0,0,0));
+ var eyeMat=new THREE.MeshBasicMaterial({color:0x2b2118});
+ headG.add(sph(.09,eyeMat,-.3,.05,.8));
+ headG.add(sph(.09,eyeMat,.3,.05,.8));
+ var blushMat=new THREE.MeshBasicMaterial({color:0xff9eb8});
+ var b1=sph(.16,blushMat,-.52,-.2,.72);b1.scale.z=.35;headG.add(b1);
+ var b2=sph(.16,blushMat,.52,-.2,.72);b2.scale.z=.35;headG.add(b2);
+ var smile=mesh(new THREE.TorusGeometry(.17,.035,8,16,Math.PI),
+  new THREE.MeshBasicMaterial({color:0xa4133c}),0,-.22,.8);
+ smile.rotation.z=Math.PI;headG.add(smile);
+ if(cfg.girl){
+  var hairMat=new THREE.MeshLambertMaterial({color:0x241a20});
+  var hairTop=sph(.92,hairMat,0,.22,-.14);hairTop.scale.set(1,.92,1);headG.add(hairTop);
+  var face=sph(.8,skin,0,-.05,.18);headG.add(face);
+  headG.add(sph(.09,eyeMat,-.3,.02,.94));
+  headG.add(sph(.09,eyeMat,.3,.02,.94));
+  var bb1=sph(.16,blushMat,-.52,-.24,.84);bb1.scale.z=.35;headG.add(bb1);
+  var bb2=sph(.16,blushMat,.52,-.24,.84);bb2.scale.z=.35;headG.add(bb2);
+  var sm2=mesh(new THREE.TorusGeometry(.17,.035,8,16,Math.PI),
+   new THREE.MeshBasicMaterial({color:0xa4133c}),0,-.26,.93);
+  sm2.rotation.z=Math.PI;headG.add(sm2);
+  var backHair=box(1.25,2.9,.5,hairMat,0,-1.55,-.62);headG.add(backHair);
+  var sideL=box(.34,2.1,.4,hairMat,-.78,-1.05,-.1);headG.add(sideL);
+  var sideR=box(.34,2.1,.4,hairMat,.78,-1.05,-.1);headG.add(sideR);
+  // white bow
+  var bowMat=new THREE.MeshLambertMaterial({color:0xffffff});
+  var bowL=mesh(new THREE.ConeGeometry(.3,.62,8),bowMat,-.34,.92,.18);bowL.rotation.z=1.25;headG.add(bowL);
+  var bowR=mesh(new THREE.ConeGeometry(.3,.62,8),bowMat,.34,.92,.18);bowR.rotation.z=-1.25;headG.add(bowR);
+  headG.add(sph(.17,MAT.rose,0,.92,.24));
+ }else{
+  var hairMat2=new THREE.MeshLambertMaterial({color:0x1d1611});
+  var curls=[[-.55,.52,-.1],[0,.72,-.16],[.55,.52,-.1],[-.72,.18,-.2],[.72,.18,-.2],[-.34,.66,.34],[.34,.66,.34],[0,.58,.48]];
+  curls.forEach(function(p){headG.add(sph(.42,hairMat2,p[0],p[1],p[2]))});
+ }
+ g.add(headG);parts.head=headG;
+ g.userData.parts=parts;
+ return g;
+}
+function makeBoy(){
+ return makeCharacter({skin:0xc68863,girl:false,
+  topMat:new THREE.MeshLambertMaterial({color:0xb8bde0}),
+  legMat:new THREE.MeshLambertMaterial({color:0x2b2d42}),
+  shoeMat:new THREE.MeshLambertMaterial({color:0x22223b})});
+}
+function makeGirl(){
+ return makeCharacter({skin:0xf2c4a7,girl:true,dress:true,
+  topMat:new THREE.MeshLambertMaterial({color:0xff8fb8}),
+  dressMat:new THREE.MeshLambertMaterial({color:0xffffff}),
+  legMat:new THREE.MeshLambertMaterial({color:0xffffff}),
+  shoeMat:new THREE.MeshLambertMaterial({color:0xffc9da})});
+}
+
+function setupControls(){
+ var joy=document.getElementById('joy'),knob=document.getElementById('knob');
+ var activeId=null;
+ function setKnob(dx,dy){knob.style.transform='translate('+dx+'px,'+dy+'px)'}
+ function handle(e){
+  var r=joy.getBoundingClientRect();
+  var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+  var len=Math.hypot(dx,dy),max=42;
+  if(len>max){dx=dx/len*max;dy=dy/len*max}
+  setKnob(dx,dy);
+  joyVec.x=dx/max;joyVec.y=dy/max;
+  if(Math.hypot(joyVec.x,joyVec.y)<.16){joyVec.x=0;joyVec.y=0}
+ }
+ joy.addEventListener('pointerdown',function(e){activeId=e.pointerId;joy.setPointerCapture(activeId);handle(e)});
+ joy.addEventListener('pointermove',function(e){if(e.pointerId===activeId)handle(e)});
+ function end(e){if(e.pointerId===activeId){activeId=null;joyVec.x=0;joyVec.y=0;setKnob(0,0)}}
+ joy.addEventListener('pointerup',end);joy.addEventListener('pointercancel',end);
+ addEventListener('keydown',function(e){keys[e.key.toLowerCase()]=true});
+ addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false});
+ document.getElementById('btnHug').onclick=function(){setState('hug',3.4);spawnHearts()};
+ document.getElementById('btnDance').onclick=function(){setState('dance',5);burstFireworks()};
+ document.getElementById('btnSit').onclick=function(){setState('sit',3.4);toast('Warm hands, warm hearts ♥')};
+ document.getElementById('btnRun').onclick=function(){
+  running=!running;this.classList.toggle('on',running);
+  toast(running?'Run mode on 🏃':'Run mode off');
+ };
+ document.getElementById('contextBtn').onclick=function(){
+  if(currentZone&&currentZone.action)currentZone.action();
+ };
+}
+
+function setState(s,dur){
+ state=s;stateTime=dur||3;
+ ['btnHug','btnDance','btnSit'].forEach(function(id){document.getElementById(id).classList.remove('on')});
+ var map={hug:'btnHug',dance:'btnDance',sit:'btnSit'};
+ if(map[s])document.getElementById(map[s]).classList.add('on');
+}
+function toast(msg){
+ var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+ clearTimeout(toast._h);toast._h=setTimeout(function(){t.classList.remove('show')},3200);
+}
+function setHeader(small,big){
+ document.getElementById('headSmall').textContent=small;
+ document.getElementById('headBig').textContent=big;
 }
 function playSong(){
-  document.getElementById('musicBar').classList.add('show');
-  var p=song.play(); if(p&&p.catch)p.catch(function(){});
-  setTimeout(syncSongUI,250);
+ var p=song.play();if(p&&p.catch)p.catch(function(){});
+ songPlaying=true;
 }
-function toggleSong(){
-  document.getElementById('musicBar').classList.add('show');
-  if(song.paused){var p=song.play();if(p&&p.catch)p.catch(function(){})}else song.pause();
-  setTimeout(syncSongUI,200);
+function showOverlay(id){document.getElementById(id).classList.add('show')}
+function closeOverlay(id){document.getElementById(id).classList.remove('show')}
+window.closeOverlay=closeOverlay;
+function closeFinal(){
+ document.getElementById('finalOverlay').classList.remove('show');
+ mode='walk';setHeader('Welcome to our island','Manish ♥ Shivani');
 }
-song.addEventListener('play',syncSongUI);
-song.addEventListener('pause',syncSongUI);
-(function(){
-  var box=document.getElementById('petals');
-  for(var i=0;i<22;i++){
-    var p=document.createElement('span');p.className='petal';p.textContent=i%3?'❀':'♥';
-    p.style.left=(Math.random()*100)+'vw';
-    p.style.fontSize=(11+Math.random()*15)+'px';
-    p.style.animationDuration=(9+Math.random()*11)+'s';
-    p.style.animationDelay=(-Math.random()*14)+'s';
-    box.appendChild(p);
+window.closeFinal=closeFinal;
+function markVisited(id){
+ if(visited[id])return;visited[id]=true;
+ var need=['gallery','bonfire','letter','dance','ferris','hug'];
+ var done=need.filter(function(n){return visited[n]}).length;
+ if(done===need.length){
+  setTimeout(function(){
+   mode='final';
+   document.getElementById('finalOverlay').classList.add('show');
+   burstFireworks();setTimeout(burstFireworks,700);setTimeout(burstFireworks,1400);
+   spawnHearts();
+  },900);
+ }else{
+  toast(done+' jagah ho gayi, '+(need.length-done)+' aur bachi hain ♥');
+ }
+}
+
+function goToCruise(){
+ if(mode==='cruise')return;
+ mode='cruise';cruiseT=0;markVisited('cruise');
+ setHeader('Midnight Cruise · Just for you','Sailing back to the dock…');
+ toast('A little spark for the two of you ✨');
+ setTimeout(burstFireworks,1200);
+ showContext('Return to island',function(){endCruise()});
+}
+function endCruise(){
+ mode='walk';
+ couple.position.set(0,0,29);couple.rotation.y=Math.PI;
+ boat.position.set(0,0,47);boat.rotation.y=Math.PI;
+ setHeader('Welcome to our island','Manish ♥ Shivani');
+ hideContext();
+}
+function startSwing(){
+ if(mode==='swing')return;
+ mode='swing';
+ setHeader('Sky Swing','Upar se poora island');
+ showContext('Exit Swing',function(){endSwing()});
+ toast('A little spark for the two of you ✨');
+ setTimeout(burstFireworks,1500);
+}
+function endSwing(){
+ mode='walk';
+ couple.position.set(0,0,-19);couple.rotation.y=Math.PI;
+ setHeader('Welcome to our island','Manish ♥ Shivani');
+ hideContext();
+}
+function showContext(label,fn){
+ var b=document.getElementById('contextBtn');
+ b.textContent=label;b.style.display='block';
+ currentZone={action:fn};
+}
+function hideContext(){
+ document.getElementById('contextBtn').style.display='none';
+ currentZone=null;
+}
+
+function spawnHearts(){
+ for(var i=0;i<18;i++){
+  var h=textSprite('♥',{size:110,color:i%2?'#ff8fb8':'#ffb3c9',width:.85,glowBlur:20});
+  h.position.copy(couple.position);
+  h.position.x+=(Math.random()-.5)*3.4;
+  h.position.y=3.4+Math.random()*1.6;
+  h.position.z+=(Math.random()-.5)*2.4;
+  h.userData.vy=.9+Math.random()*.9;h.userData.life=2.6;
+  scene.add(h);hearts.push(h);
+ }
+}
+function burstFireworks(){
+ var cols=[0xffd98a,0x53d8e8,0xff8fb8,0xffffff,0xc77dff];
+ for(var b=0;b<3;b++){
+  var cx=couple.position.x+(Math.random()-.5)*36;
+  var cy=22+Math.random()*10,cz=couple.position.z-18-Math.random()*16;
+  var col=cols[Math.floor(Math.random()*cols.length)];
+  var geo=new THREE.BufferGeometry(),pos=new Float32Array(90*3),vel=[];
+  for(var i=0;i<90;i++){
+   var a=Math.random()*Math.PI*2,e=Math.acos(2*Math.random()-1),v=5+Math.random()*5;
+   vel.push([Math.sin(e)*Math.cos(a)*v,Math.cos(e)*v,Math.sin(e)*Math.sin(a)*v]);
+   pos[i*3]=cx;pos[i*3+1]=cy;pos[i*3+2]=cz;
   }
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  var pts=new THREE.Points(geo,new THREE.PointsMaterial({color:col,size:.42,transparent:true,opacity:1}));
+  pts.userData={vel:vel,life:1.7};
+  scene.add(pts);fireworks.push(pts);
+ }
+}
+
+function poseCharacters(dt,moving){
+ var bp=boy.userData.parts,gp=girl.userData.parts;
+ if(stateTime>0)stateTime-=dt;else if(state!=='walk')setState('walk',0);
+ var t=clock.elapsedTime;
+ boy.position.y=0;girl.position.y=0;
+ boy.rotation.set(0,0,0);girl.rotation.set(0,0,0);
+ if(state==='hug'){
+  boy.rotation.y=.55;girl.rotation.y=-.55;
+  bp.armL.rotation.x=-1.25;bp.armR.rotation.x=-1.25;
+  gp.armL.rotation.x=-1.25;gp.armR.rotation.x=-1.25;
+  bp.legL.rotation.x=bp.legR.rotation.x=gp.legL.rotation.x=gp.legR.rotation.x=0;
+  boy.position.y=girl.position.y=Math.abs(Math.sin(t*3))*.09;
+ }else if(state==='dance'){
+  boy.rotation.y=Math.sin(t*2.6)*.7;girl.rotation.y=-Math.sin(t*2.6)*.7;
+  boy.position.y=Math.abs(Math.sin(t*5.2))*.34;
+  girl.position.y=Math.abs(Math.cos(t*5.2))*.34;
+  bp.armL.rotation.x=-2.4+Math.sin(t*5.2)*.5;bp.armR.rotation.x=-2.4-Math.sin(t*5.2)*.5;
+  gp.armL.rotation.x=-2.4-Math.cos(t*5.2)*.5;gp.armR.rotation.x=-2.4+Math.cos(t*5.2)*.5;
+  bp.legL.rotation.x=Math.sin(t*5.2)*.6;bp.legR.rotation.x=-Math.sin(t*5.2)*.6;
+  gp.legL.rotation.x=-Math.sin(t*5.2)*.6;gp.legR.rotation.x=Math.sin(t*5.2)*.6;
+ }else if(state==='sit'||mode==='swing'||mode==='cruise'){
+  boy.position.y=girl.position.y=-.78;
+  bp.legL.rotation.x=bp.legR.rotation.x=-1.45;
+  gp.legL.rotation.x=gp.legR.rotation.x=-1.45;
+  bp.armL.rotation.x=bp.armR.rotation.x=-.35;
+  gp.armL.rotation.x=gp.armR.rotation.x=-.35;
+  if(mode==='cruise'){boy.position.y=girl.position.y=0;
+   bp.legL.rotation.x=bp.legR.rotation.x=gp.legL.rotation.x=gp.legR.rotation.x=0;
+   boy.rotation.y=.3;girl.rotation.y=-.3;
+   bp.armR.rotation.x=-1.1;gp.armL.rotation.x=-1.1;}
+ }else if(moving){
+  walkPhase+=dt*(running?11:7.5);
+  var s=Math.sin(walkPhase);
+  bp.legL.rotation.x=s*.85;bp.legR.rotation.x=-s*.85;
+  gp.legL.rotation.x=-s*.85;gp.legR.rotation.x=s*.85;
+  bp.armL.rotation.x=-s*.7;bp.armR.rotation.x=-.55; // inner arm toward girl
+  gp.armL.rotation.x=-.55;gp.armR.rotation.x=s*.7;
+  boy.position.y=Math.abs(Math.cos(walkPhase))*.13;
+  girl.position.y=Math.abs(Math.sin(walkPhase))*.13;
+ }else{
+  bp.legL.rotation.x=bp.legR.rotation.x=gp.legL.rotation.x=gp.legR.rotation.x=0;
+  bp.armL.rotation.x=Math.sin(t*1.6)*.08;bp.armR.rotation.x=-.55;
+  gp.armL.rotation.x=-.55;gp.armR.rotation.x=-Math.sin(t*1.6)*.08;
+  boy.position.y=girl.position.y=Math.sin(t*1.8)*.035;
+ }
+ bp.head.rotation.y=Math.sin(t*.9)*.12;
+ gp.head.rotation.y=-Math.sin(t*.9)*.12;
+}
+
+function updateZones(){
+ if(mode!=='walk')return;
+ var found=null;
+ for(var i=0;i<zones.length;i++){
+  var z=zones[i];
+  var d=Math.hypot(couple.position.x-z.x,couple.position.z-z.z);
+  if(d<z.r){found=z;break}
+ }
+ var btn=document.getElementById('contextBtn');
+ if(found){
+  if(currentZone!==found){
+   currentZone=found;
+   setHeader(found.small,found.big);
+   btn.textContent=found.btn;btn.style.display='block';
+  }
+ }else if(currentZone){
+  currentZone=null;btn.style.display='none';
+  setHeader('Humara Island','Kahan chalein, meri jaan?');
+ }
+}
+
+function animate(){
+ requestAnimationFrame(animate);
+ var dt=Math.min(clock.getDelta(),.05);
+ var t=clock.elapsedTime;
+
+ flames.forEach(function(f,i){
+  f.scale.y=1+Math.sin(t*11+i*2.1)*.22;
+  f.rotation.y=t*(2+i);
+ });
+ if(ferrisWheel){
+  ferrisWheel.rotation.z+=dt*.14;
+  gondolas.forEach(function(g){g.rotation.z=-ferrisWheel.rotation.z});
+ }
+ hearts=hearts.filter(function(h){
+  h.position.y+=h.userData.vy*dt;h.userData.life-=dt;
+  h.material.opacity=Math.max(h.userData.life/2.6,0);
+  if(h.userData.life<=0){scene.remove(h);return false}
+  return true;
+ });
+ fireworks=fireworks.filter(function(p){
+  p.userData.life-=dt;
+  var arr=p.geometry.attributes.position.array;
+  for(var i=0;i<p.userData.vel.length;i++){
+   var v=p.userData.vel[i];v[1]-=3.4*dt;
+   arr[i*3]+=v[0]*dt;arr[i*3+1]+=v[1]*dt;arr[i*3+2]+=v[2]*dt;
+  }
+  p.geometry.attributes.position.needsUpdate=true;
+  p.material.opacity=Math.max(p.userData.life/1.7,0);
+  if(p.userData.life<=0){scene.remove(p);return false}
+  return true;
+ });
+
+ var moving=false;
+ if(mode==='walk'){
+  var ix=joyVec.x,iy=joyVec.y;
+  if(keys['arrowleft']||keys['a'])ix-=1;
+  if(keys['arrowright']||keys['d'])ix+=1;
+  if(keys['arrowup']||keys['w'])iy-=1;
+  if(keys['arrowdown']||keys['s'])iy+=1;
+  var len=Math.hypot(ix,iy);
+  if(len>.14){
+   moving=true;
+   if(state!=='walk')setState('walk',0);
+   var sp=(running?10.5:6.2)*Math.min(len,1);
+   var vx=ix/len*sp,vz=iy/len*sp;
+   couple.position.x+=vx*dt;couple.position.z+=vz*dt;
+   var dist=Math.hypot(couple.position.x,couple.position.z);
+   var maxR=couple.position.z>20&&Math.abs(couple.position.x)<3.4?33:31.5;
+   if(dist>maxR){
+    couple.position.x*=maxR/dist;couple.position.z*=maxR/dist;
+   }
+   var targetHeading=Math.atan2(vx,vz);
+   var diff=targetHeading-heading;
+   while(diff>Math.PI)diff-=Math.PI*2;
+   while(diff<-Math.PI)diff+=Math.PI*2;
+   heading+=diff*Math.min(dt*9,1);
+   couple.rotation.y=heading;
+  }
+  updateZones();
+ }else if(mode==='cruise'){
+  cruiseT+=dt*.055;
+  var a=cruiseT*Math.PI*2;
+  boat.position.x=Math.sin(a)*46;
+  boat.position.z=47-Math.cos(a)*10+Math.sin(a*2)*2;
+  boat.rotation.y=Math.atan2(Math.cos(a)*46,Math.sin(a)*10)+Math.PI;
+  boat.position.y=Math.sin(t*1.7)*.16;
+  couple.position.set(boat.position.x,2.15+boat.position.y,boat.position.z+3.4);
+  couple.rotation.y=boat.rotation.y+Math.PI;
+  if(cruiseT>=1)endCruise();
+ }else if(mode==='swing'){
+  swingAngle+=dt*.14;
+  var gx=Math.cos(swingAngle)*9.6,gy=12.4+Math.sin(swingAngle)*9.6;
+  couple.position.set(gx,gy-.4,-27);
+  couple.rotation.y=0;
+ }
+
+ poseCharacters(dt,moving);
+
+ var camTarget=new THREE.Vector3(couple.position.x,couple.position.y+2.6,couple.position.z);
+ var camPos;
+ if(mode==='cruise')camPos=new THREE.Vector3(couple.position.x*.82,13,couple.position.z+21);
+ else if(mode==='swing')camPos=new THREE.Vector3(0,13.5,-2);
+ else if(mode==='final')camPos=new THREE.Vector3(couple.position.x,9,couple.position.z+24);
+ else camPos=new THREE.Vector3(couple.position.x,15.5,couple.position.z+17.5);
+ camera.position.lerp(camPos,Math.min(dt*3.2,1));
+ camera.lookAt(camTarget);
+ renderer.render(scene,camera);
+}
+
+if(window.THREE)init();
+else{
+ document.getElementById('startBtn').textContent='Net slow hai, page refresh karo';
+}
 })();
-(function(){
-  var wheel=document.getElementById('wheel');
-  ['s1','s2'].forEach(function(c){var s=document.createElement('div');s.className='spoke '+c;wheel.appendChild(s)});
-  for(var i=0;i<8;i++){
-    var a=i*Math.PI/4, c=document.createElement('div');
-    c.className='cabin';c.textContent='♥';c.style.color='#ff4d84';
-    c.style.left=(150+146*Math.cos(a))+'px';c.style.top=(150+146*Math.sin(a))+'px';
-    wheel.appendChild(c);
-  }
-})();
-function hug(){
-  var box=document.getElementById('heartsPop');
-  for(var i=0;i<26;i++){
-    var h=document.createElement('span');h.className='pop-heart';h.textContent='♥';
-    h.style.left=(4+Math.random()*92)+'vw';
-    h.style.fontSize=(17+Math.random()*30)+'px';
-    h.style.animationDelay=(Math.random()*.9)+'s';
-    box.appendChild(h);
-    (function(el){setTimeout(function(){el.remove()},3800)})(h);
-  }
-}
-var cv=document.getElementById('fw'),ctx=cv.getContext('2d'),parts=[],fwRunning=false;
-function sizeCanvas(){cv.width=innerWidth;cv.height=innerHeight}
-sizeCanvas();addEventListener('resize',sizeCanvas);
-function burst(){
-  var x=innerWidth*(.18+Math.random()*.64),y=innerHeight*(.14+Math.random()*.34);
-  var colors=['#ff8fb8','#ffd98a','#ff4d84','#ffffff','#c77dff'];
-  var col=colors[Math.floor(Math.random()*colors.length)];
-  for(var i=0;i<64;i++){
-    var a=Math.random()*Math.PI*2,v=1.6+Math.random()*4.6;
-    parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,col:col});
-  }
-}
-function fwLoop(){
-  ctx.clearRect(0,0,cv.width,cv.height);
-  parts=parts.filter(function(p){return p.life>0});
-  parts.forEach(function(p){
-    p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.life-=.013;
-    ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.col;
-    ctx.beginPath();ctx.arc(p.x,p.y,2.4,0,Math.PI*2);ctx.fill();
-  });
-  ctx.globalAlpha=1;
-  if(parts.length){requestAnimationFrame(fwLoop)}else{fwRunning=false;ctx.clearRect(0,0,cv.width,cv.height)}
-}
-function fireworks(){
-  for(var i=0;i<6;i++)setTimeout(burst,i*260);
-  if(!fwRunning){fwRunning=true;requestAnimationFrame(fwLoop)}
-}
 </script>
 </body>
 </html>
